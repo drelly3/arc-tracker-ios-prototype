@@ -25,6 +25,7 @@ jobs:
       matrix:
         variant: [stub]
         device: [promax, se]
+        size: [ax]
     permissions:
       contents: write
     steps:
@@ -426,6 +427,13 @@ jobs:
           sleep 5
           xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularMode active --cellularBars 4 --wifiBars 3 || true
 
+      - name: Set the largest accessibility text size (simulator setting)
+        run: |
+          set -e
+          xcrun simctl ui "$UDID" content_size accessibility-extra-extra-extra-large
+          echo "content size now: $(xcrun simctl ui "$UDID" content_size)"
+          sleep 3
+
       - name: Run the XCUITest tracker flow
         run: |
           set -o pipefail
@@ -496,7 +504,7 @@ jobs:
           set -e
           git config user.email "ci@localhost"
           git config user.name "ci"
-          BR="unified-check-${{ matrix.variant }}-${{ matrix.device }}-${{ github.run_id }}"
+          BR="unified-check-${{ matrix.variant }}-${{ matrix.device }}-axxxl-${{ github.run_id }}"
           echo "BRANCH=$BR" >> "$GITHUB_ENV"
           rm -rf /tmp/shotpush && mkdir -p /tmp/shotpush
           cd /tmp/shotpush
