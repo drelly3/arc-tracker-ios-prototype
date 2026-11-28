@@ -201,7 +201,7 @@ function isLocalOnly(){ return !!(window.Capacitor && window.Capacitor.isNativeP
 (function(){ if(!isLocalOnly()) return;
   var BASE = 17, CAP = 1.4, NAVCAP = 1.15;
   function readScale(){ try{ var p=document.createElement('span'); p.style.cssText='font:-apple-system-body;position:absolute;visibility:hidden;left:-9999px;top:0'; p.textContent='A'; document.body.appendChild(p); var s=parseFloat(getComputedStyle(p).fontSize)/BASE; p.remove(); return (isFinite(s)&&s>0)?s:1; }catch(e){ return 1; } }
-  function apply(){ var s=Math.min(CAP, Math.max(1, readScale())); document.documentElement.style.zoom = s>1.02 ? String(s) : ''; window.__arcTextScale = s; var nv=document.querySelector('nav.tabs'); if(nv) nv.style.zoom = s>1.02 ? String(Math.min(s,NAVCAP)/s) : ''; }
+  function apply(){ var s=Math.min(CAP, Math.max(1, readScale())); document.documentElement.style.zoom = s>1.02 ? String(s) : ''; window.__arcTextScale = s; var nv=document.querySelector('nav.tabs'); if(nv) nv.style.zoom = s>1.02 ? String(Math.min(s,NAVCAP)/s) : ''; var zs=document.getElementById('arcZoomFix'); if(!zs){ zs=document.createElement('style'); zs.id='arcZoomFix'; document.head.appendChild(zs); } zs.textContent = s>1.02 ? '.arc-root .emblem-name{zoom:'+(1/s).toFixed(3)+';}' : ''; }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', apply); else apply();
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) apply(); });
   window.addEventListener('focus', apply);
