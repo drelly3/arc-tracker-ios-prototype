@@ -1,7 +1,7 @@
 name: Unified candidate simulator check (autosave, tabs, coach states)
 on:
   push:
-    branches: [release-ios-unified-candidate]
+    branches: [release-ios-unified-candidate, ai-dynamic-type-proto]
     paths: ['.github/workflows/ios-unified-check.yml']
   workflow_dispatch:
 
