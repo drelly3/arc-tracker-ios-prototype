@@ -195,6 +195,17 @@ const blankProfile = ()=>({name:'',archetypeKey:''});
 const blankHabits = ()=>({h1:{cue:'',habit:''},h2:{cue:'',habit:''},h3:{cue:'',habit:''},sc:{cue:'',habit:''}});
 // The iOS app has no access key and no account, so nothing is sent to a backup service; progress stays on the phone.
 function isLocalOnly(){ return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
+/* PROTOTYPE (isolated branch): follow the iOS text-size setting in the native app only.
+   WKWebView reports the system body font size for font:-apple-system-body; that size grows with Dynamic Type.
+   We read it and zoom the page by the same ratio (capped), so every screen scales together. Web version untouched. */
+(function(){ if(!isLocalOnly()) return;
+  var BASE = 17, CAP = 1.6;
+  function readScale(){ try{ var p=document.createElement('span'); p.style.cssText='font:-apple-system-body;position:absolute;visibility:hidden;left:-9999px;top:0'; p.textContent='A'; document.body.appendChild(p); var s=parseFloat(getComputedStyle(p).fontSize)/BASE; p.remove(); return (isFinite(s)&&s>0)?s:1; }catch(e){ return 1; } }
+  function apply(){ var s=Math.min(CAP, Math.max(1, readScale())); document.documentElement.style.zoom = s>1.02 ? String(s) : ''; window.__arcTextScale = s; }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) apply(); });
+  window.addEventListener('focus', apply);
+})();
 function licenceKey(){ if(isLocalOnly()) return ''; try{ return localStorage.getItem('arc_license')||''; }catch(e){ return ''; } }
 // The preview "Skip the key" button stores this shared public sample key so the app opens. It must never
 // reach the backup, photo or push services, so those use backendKey(), which is empty for the sample key.
