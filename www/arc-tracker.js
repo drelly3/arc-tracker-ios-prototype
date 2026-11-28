@@ -199,9 +199,9 @@ function isLocalOnly(){ return !!(window.Capacitor && window.Capacitor.isNativeP
    WKWebView reports the system body font size for font:-apple-system-body; that size grows with Dynamic Type.
    We read it and zoom the page by the same ratio (capped), so every screen scales together. Web version untouched. */
 (function(){ if(!isLocalOnly()) return;
-  var BASE = 17, CAP = 1.6;
+  var BASE = 17, CAP = 1.4, NAVCAP = 1.15;
   function readScale(){ try{ var p=document.createElement('span'); p.style.cssText='font:-apple-system-body;position:absolute;visibility:hidden;left:-9999px;top:0'; p.textContent='A'; document.body.appendChild(p); var s=parseFloat(getComputedStyle(p).fontSize)/BASE; p.remove(); return (isFinite(s)&&s>0)?s:1; }catch(e){ return 1; } }
-  function apply(){ var s=Math.min(CAP, Math.max(1, readScale())); document.documentElement.style.zoom = s>1.02 ? String(s) : ''; window.__arcTextScale = s; }
+  function apply(){ var s=Math.min(CAP, Math.max(1, readScale())); document.documentElement.style.zoom = s>1.02 ? String(s) : ''; window.__arcTextScale = s; var nv=document.querySelector('nav.tabs'); if(nv) nv.style.zoom = s>1.02 ? String(Math.min(s,NAVCAP)/s) : ''; }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', apply); else apply();
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) apply(); });
   window.addEventListener('focus', apply);
@@ -1107,7 +1107,7 @@ function showTab(name){
 // OK saves and continues (only if the save worked); Cancel keeps them in Setup with their edits.
 // While the keyboard is open it covers the bottom tab bar. Lift the bar to sit just above the keyboard so tabs stay reachable.
 (function(){ const vv = window.visualViewport; if(!vv) return;
-  const lift = ()=>{ const n = document.querySelector('nav.tabs'); if(!n) return; const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); n.style.transform = kb>60 ? 'translateY('+(-kb)+'px)' : ''; };
+  const lift = ()=>{ const n = document.querySelector('nav.tabs'); if(!n) return; const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const ts = window.__arcTextScale||1, ez = ts>1.02 ? Math.min(ts,1.15) : 1; n.style.transform = kb>60 ? 'translateY('+(-kb/ez)+'px)' : ''; };
   vv.addEventListener('resize', lift); vv.addEventListener('scroll', lift); })();
 function leaveSetupOk(name){
   if(name==='setup') return true;
