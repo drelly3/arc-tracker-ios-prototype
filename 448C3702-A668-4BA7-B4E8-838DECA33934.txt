@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.animemindset.arctracker'
+  ↪︎Find: Descendants matching type TextField
+    ↪︎Find: Elements matching predicate 'placeholderValue CONTAINS[c] "half marathon"'
+      ↪︎Find: First Match

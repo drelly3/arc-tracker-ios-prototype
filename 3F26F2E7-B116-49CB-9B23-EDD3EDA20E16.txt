@@ -1,0 +1,191 @@
+Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: Application, pid: 15625, label: 'Arc Tracker'
+  Window (Main)
+    Other
+      Other
+        WebView
+          WebView
+            WebView
+              AX element pid: 15625, elementOrHash.elementID: 2865025872655907532.9999
+                AX element pid: 15756, elementOrHash.elementID: 4376368752.3
+                  AX element pid: 15756, elementOrHash.elementID: 4434123488.6
+                    AX element pid: 15756, elementOrHash.elementID: 4434123520.7
+                      AX element pid: 15756, elementOrHash.elementID: 4434123104.8
+                        AX element pid: 15756, elementOrHash.elementID: 5270194752.10
+                          AX element pid: 15756, elementOrHash.elementID: 5270200192.52
+                          AX element pid: 15756, elementOrHash.elementID: 5270200320.53
+                          AX element pid: 15756, elementOrHash.elementID: 5270200352.54
+                          AX element pid: 15756, elementOrHash.elementID: 5270200416.55
+                        AX element pid: 15756, elementOrHash.elementID: 5200477440.90
+                        AX element pid: 15756, elementOrHash.elementID: 5200477408.91
+                          AX element pid: 15756, elementOrHash.elementID: 5270203008.124
+                          AX element pid: 15756, elementOrHash.elementID: 5270202688.125
+                        AX element pid: 15756, elementOrHash.elementID: 4434122304.92
+                        AX element pid: 15756, elementOrHash.elementID: 4434120064.93
+                        AX element pid: 15756, elementOrHash.elementID: 4434122336.94
+                        AX element pid: 15756, elementOrHash.elementID: 4434122528.95
+                          AX element pid: 15756, elementOrHash.elementID: 5270196128.149
+                          AX element pid: 15756, elementOrHash.elementID: 5270201472.127
+                        AX element pid: 15756, elementOrHash.elementID: 4434122464.96
+                        AX element pid: 15756, elementOrHash.elementID: 4434122560.97
+                        AX element pid: 15756, elementOrHash.elementID: 4434122592.98
+                        AX element pid: 15756, elementOrHash.elementID: 4434122656.99
+                          AX element pid: 15756, elementOrHash.elementID: 5270205152.150
+                          AX element pid: 15756, elementOrHash.elementID: 5270196448.129
+                        AX element pid: 15756, elementOrHash.elementID: 5200476544.100
+                        AX element pid: 15756, elementOrHash.elementID: 4434122688.101
+                          AX element pid: 15756, elementOrHash.elementID: 5270199776.130
+                          AX element pid: 15756, elementOrHash.elementID: 5270200032.131
+                        AX element pid: 15756, elementOrHash.elementID: 4434122880.102
+                          AX element pid: 15756, elementOrHash.elementID: 5270197248.132
+                        AX element pid: 15756, elementOrHash.elementID: 5200477120.103
+                        AX element pid: 15756, elementOrHash.elementID: 5200476352.104
+                          AX element pid: 15756, elementOrHash.elementID: 5270199008.133
+                        AX element pid: 15756, elementOrHash.elementID: 5200477088.105
+                          AX element pid: 15756, elementOrHash.elementID: 5270208288.134
+                          AX element pid: 15756, elementOrHash.elementID: 5270208256.135
+                        AX element pid: 15756, elementOrHash.elementID: 5200477056.106
+                        AX element pid: 15756, elementOrHash.elementID: 5200477344.107
+                          AX element pid: 15756, elementOrHash.elementID: 5270198624.136
+                        AX element pid: 15756, elementOrHash.elementID: 5200470432.108
+                        AX element pid: 15756, elementOrHash.elementID: 5200476032.109
+                          AX element pid: 15756, elementOrHash.elementID: 5270198496.137
+                        AX element pid: 15756, elementOrHash.elementID: 5200476480.110
+                          AX element pid: 15756, elementOrHash.elementID: 5270198368.138
+                        AX element pid: 15756, elementOrHash.elementID: 5200462944.111
+                          AX element pid: 15756, elementOrHash.elementID: 5200476832.139
+                        AX element pid: 15756, elementOrHash.elementID: 4434122848.112
+                          AX element pid: 15756, elementOrHash.elementID: 5270198240.140
+                        AX element pid: 15756, elementOrHash.elementID: 5200476768.113
+                        AX element pid: 15756, elementOrHash.elementID: 5200476416.114
+                          AX element pid: 15756, elementOrHash.elementID: 5270205440.141
+                        AX element pid: 15756, elementOrHash.elementID: 5200477280.115
+                          AX element pid: 15756, elementOrHash.elementID: 5200477184.142
+                        AX element pid: 15756, elementOrHash.elementID: 4434122784.116
+                          AX element pid: 15756, elementOrHash.elementID: 5270205056.143
+                        AX element pid: 15756, elementOrHash.elementID: 4434122816.117
+                          AX element pid: 15756, elementOrHash.elementID: 5270204576.144
+                        AX element pid: 15756, elementOrHash.elementID: 4434122976.118
+                        AX element pid: 15756, elementOrHash.elementID: 4434122944.119
+                        AX element pid: 15756, elementOrHash.elementID: 5200476576.120
+                          AX element pid: 15756, elementOrHash.elementID: 5270203776.145
+                          AX element pid: 15756, elementOrHash.elementID: 5270203808.146
+                        AX element pid: 15756, elementOrHash.elementID: 5200476928.121
+                          AX element pid: 15756, elementOrHash.elementID: 5270203424.147
+                            AX element pid: 15756, elementOrHash.elementID: 5270203456.148
+                          AX element pid: 15756, elementOrHash.elementID: 5270203456.148
+                        AX element pid: 15756, elementOrHash.elementID: 4434123392.122
+                        AX element pid: 15756, elementOrHash.elementID: 5200476864.123
+                        AX element pid: 15756, elementOrHash.elementID: 5270195680.45
+                          AX element pid: 15756, elementOrHash.elementID: 5270422336.81
+                          AX element pid: 15756, elementOrHash.elementID: 5270422368.82
+                          AX element pid: 15756, elementOrHash.elementID: 5270422464.83
+                          AX element pid: 15756, elementOrHash.elementID: 5270422496.84
+                          AX element pid: 15756, elementOrHash.elementID: 5270422528.85
+                      AX element pid: 15756, elementOrHash.elementID: 5270195872.9
+                        AX element pid: 15756, elementOrHash.elementID: 5270199840.51
+Element debug description:
+Attributes: Application, 0x10887ea80, pid: 15625, label: 'Arc Tracker'
+Element subtree:
+ →Application, 0x10887ea80, pid: 15625, label: 'Arc Tracker'
+    Window (Main), 0x10887e440, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x10887fd40, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x10887e940, {{0.0, 0.0}, {375.0, 667.0}}
+          WebView, 0x10887e800, {{0.0, 0.0}, {375.0, 667.0}}
+            WebView, 0x10887e6c0, {{0.0, 0.0}, {375.0, 667.0}}
+              WebView, 0x10887e300, {{0.0, 0.0}, {375.0, 667.0}}
+                Other, 0x10887fe80, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x10887fc00, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x10887ebc0, {{0.0, -96.0}, {375.0, 667.0}}
+                      Other, 0x10887f480, {{0.0, -96.0}, {375.0, 2689.0}}, label: 'Arc Tracker | Kaminari', Focused
+                        Other, 0x10887ef80, {{0.0, -96.0}, {375.0, 2689.0}}, label: 'main', Focused
+                          Other, 0x10887ee40, {{22.0, -96.0}, {331.0, 168.0}}, label: 'section header', Focused
+                            StaticText, 0x10887f0c0, {{56.0, -49.0}, {181.0, 36.0}}, label: 'ARC TRACKER', value: ARC TRACKER, Focused
+                            StaticText, 0x10887f200, {{76.0, 15.0}, {69.0, 24.0}}, label: 'Reactor', value: Reactor, Focused
+                            StaticText, 0x10887ed00, {{155.0, 15.0}, {17.0, 24.0}}, label: '·', value:  · , Focused
+                            StaticText, 0x1088c7d40, {{182.0, 16.0}, {35.0, 24.0}}, label: '🔥0', value: 🔥0, Focused
+                          Button, 0x105297840, {{22.0, 99.0}, {331.0, 211.0}}, label: '“The strongest person in the room isn’t always the one with the most power.” Inspired by Shikamaru · New quote every Monday and Thursday', Focused
+                          Other, 0x105297480, {{45.0, 360.0}, {285.0, 73.0}}, Focused
+                            StaticText, 0x105297340, {{45.0, 360.0}, {103.0, 25.0}}, label: 'New here?', value: New here?, Focused
+                            StaticText, 0x105297d40, {{45.0, 360.0}, {281.0, 73.0}}, label: 'Take a one-minute tour of everything Arc Tracker can do.', value:  Take a one-minute..., Focused
+                          Button, 0x105297980, {{45.0, 446.0}, {168.0, 55.0}}, label: 'Take the tour', Focused
+                          Button, 0x105296e40, {{231.0, 461.0}, {80.0, 25.0}}, label: 'Not now', Focused
+                          Button, 0x1052975c0, {{22.0, 540.0}, {331.0, 155.0}}, label: '⚔️ Set a Main Quest The big goal your habits are building toward. Optional, and you can run more than one.', Focused
+                          Other, 0x105297e80, {{45.0, 735.0}, {102.0, 203.0}}, Focused
+                            StaticText, 0x105297200, {{76.0, 765.0}, {20.0, 39.0}}, label: '0', value: 0, Focused
+                            StaticText, 0x1052970c0, {{97.0, 776.0}, {19.0, 24.0}}, label: '/3', value: /3, Focused
+                          StaticText, 0x105296f80, {{168.0, 747.0}, {54.0, 24.0}}, label: 'Today', value: Today, Focused
+                          StaticText, 0x105297700, {{270.0, 747.0}, {51.0, 24.0}}, label: 'Level', value: Level , Focused
+                          StaticText, 0x1088c0640, {{320.0, 747.0}, {10.0, 25.0}}, label: '1', value: 1, Focused
+                          Other, 0x1088c08c0, {{168.0, 801.0}, {162.0, 23.0}}, Focused
+                            StaticText, 0x1088c1540, {{168.0, 801.0}, {13.0, 23.0}}, label: '0', value: 0, Focused
+                            StaticText, 0x1088c03c0, {{180.0, 801.0}, {62.0, 23.0}}, label: '/100 XP', value: /100 XP, Focused
+                          Other, 0x1088c0a00, {{168.0, 747.0}, {162.0, 10.0}}, Focused
+                          Other, 0x1088c0780, {{22.0, 876.0}, {331.0, 91.0}}, label: 'Day to log', Focused
+                            Button, 0x1088c0b40, {{28.0, 882.0}, {157.0, 78.0}}, label: 'Today · Nov 29', Focused
+                            Button, 0x1088c0500, {{190.0, 882.0}, {156.0, 78.0}}, label: 'Yesterday', Focused
+                          Other, 0x1088c0280, {{22.0, 980.0}, {331.0, 121.0}}, Focused
+                            StaticText, 0x1088c0000, {{22.0, 980.0}, {320.0, 121.0}}, label: 'Tap a habit when it’s done. Your non-negotiable needs proof: add a photo or video and it checks off (+2 XP). It goes in your arc gallery on Progress.', value: Tap a habit when i..., Focused
+                          Switch, 0x1088c0140, {{48.0, 1167.0}, {279.0, 51.0}}, label: 'Non-negotiable (name it in Setup)', value: 0, Focused
+                          Other, 0x10888c280, {{97.0, 1167.0}, {230.0, 51.0}}, label: 'Non-negotiable (name it in Setup)', Focused
+                            StaticText, 0x10888c140, {{97.0, 1167.0}, {224.0, 51.0}}, label: 'Non-negotiable (name it in Setup)', value: Non-negotiable (na..., Focused
+                          Other, 0x10888c000, {{97.0, 1227.0}, {230.0, 50.0}}, label: '+ Add proof to check it off (+2 XP)', Focused
+                            StaticText, 0x10888ee40, {{97.0, 1227.0}, {222.0, 50.0}}, label: '+ Add proof to check it off', value: + Add proof to che..., Focused
+                            StaticText, 0x108894780, {{129.0, 1255.0}, {62.0, 22.0}}, label: '(+2 XP)', value: (+2 XP), Focused
+                          Switch, 0x108894280, {{48.0, 1308.0}, {279.0, 51.0}}, label: 'Habit 2 (name it in Setup)', value: 0, Focused
+                          Other, 0x108894a00, {{97.0, 1308.0}, {230.0, 51.0}}, label: 'Habit 2 (name it in Setup)', Focused
+                            StaticText, 0x108894b40, {{97.0, 1308.0}, {180.0, 51.0}}, label: 'Habit 2 (name it in Setup)', value: Habit 2 (name it i..., Focused
+                          Switch, 0x108894640, {{48.0, 1390.0}, {279.0, 51.0}}, label: 'Habit 3 (name it in Setup)', value: 0, Focused
+                          Other, 0x108894dc0, {{97.0, 1390.0}, {230.0, 51.0}}, label: 'Habit 3 (name it in Setup)', Focused
+                            StaticText, 0x1088948c0, {{97.0, 1390.0}, {180.0, 51.0}}, label: 'Habit 3 (name it in Setup)', value: Habit 3 (name it i..., Focused
+                          Other, 0x1088952c0, {{48.0, 1470.0}, {268.0, 57.0}}, label: 'Add photos (optional), Add photos of your day', Focused
+                            StaticText, 0x108895040, {{107.0, 1487.0}, {206.0, 24.0}}, label: 'Add photos of your day', value: Add photos of your..., Focused
+                          Other, 0x108895400, {{48.0, 1598.0}, {279.0, 21.0}}, Focused
+                            StaticText, 0x108895180, {{48.0, 1598.0}, {97.0, 20.0}}, label: 'WEAKNESS', value: WEAKNESS, Focused
+                          Other, 0x1088957c0, {{48.0, 1624.0}, {279.0, 79.0}}, Focused
+                            StaticText, 0x1088943c0, {{48.0, 1626.0}, {227.0, 75.0}}, label: 'What you’re overcoming: Manipulation & paralysis. Overthinks, never commits.', value: What you’re overco..., Focused
+                          Switch, 0x108897980, {{48.0, 1726.0}, {279.0, 51.0}}, label: 'Your weakness habit (name it in Setup)', value: 0, Focused
+                          Other, 0x108894140, {{97.0, 1726.0}, {230.0, 51.0}}, label: 'Your weakness habit (name it in Setup)', Focused
+                            StaticText, 0x108894500, {{97.0, 1726.0}, {207.0, 51.0}}, label: 'Your weakness habit (name it in Setup)', value: Your weakness habi..., Focused
+                          Other, 0x108894000, {{48.0, 1863.0}, {279.0, 21.0}}, Focused
+                            StaticText, 0x108897d40, {{48.0, 1863.0}, {194.0, 20.0}}, label: 'OPTIONAL CHALLENGE', value: OPTIONAL CHALLENGE, Focused
+                          Other, 0x108897c00, {{48.0, 1889.0}, {279.0, 63.0}}, Focused
+                            StaticText, 0x108894c80, {{48.0, 1889.0}, {170.0, 63.0}}, label: 'The Shikamaru Challenge', value: The Shikamaru Chal..., Focused
+                          Other, 0x1088975c0, {{48.0, 1955.0}, {279.0, 57.0}}, Focused
+                            StaticText, 0x108896940, {{48.0, 1957.0}, {260.0, 53.0}}, label: 'Spend 20 minutes planning tomorrow. 5 days this week.', value: Spend 20 minutes p..., Focused
+                          Button, 0x108897e80, {{48.0, 2025.0}, {136.0, 55.0}}, label: 'Take it on', Focused
+                          Button, 0x108896580, {{48.0, 2099.0}, {196.0, 29.0}}, label: 'See all challenges', Focused
+                          Other, 0x108896a80, {{48.0, 2199.0}, {279.0, 44.0}}, label: 'One line — a win or something you’re grateful for +2 XP', Focused
+                            StaticText, 0x108897480, {{48.0, 2199.0}, {257.0, 44.0}}, label: 'One line — a win or something you’re grateful for', value: One line — a win o..., Focused
+                            StaticText, 0x108897340, {{210.0, 2221.0}, {52.0, 22.0}}, label: '+2 XP', value: +2 XP, Focused
+                          TextView, 0x108897ac0, {{48.0, 2250.0}, {279.0, 86.0}}, label: 'One line — a win or something you’re grateful for +2 XP', placeholderValue: 'Ex. Took the stairs instead of the elevator', value: Ex. Took the stair..., Focused
+                            Other, 0x108896800, {{64.0, 2265.0}, {344.0, 56.0}}, Focused
+                              StaticText, 0x108896440, {{64.0, 2265.0}, {313.0, 56.0}}, label: 'Ex. Took the stairs instead of the elevator', value: Ex. Took the stair..., Focused
+                            StaticText, 0x108897700, {{64.0, 2265.0}, {313.0, 56.0}}, label: 'Ex. Took the stairs instead of the elevator', value: Ex. Took the stair..., Focused
+                          Button, 0x108896300, {{48.0, 2359.0}, {138.0, 54.0}}, label: 'Save note', Focused
+                          Other, 0x108896080, {{48.0, 2359.0}, {279.0, 10.0}}, Focused
+                          Other, 0x1088970c0, {{0.0, 605.0}, {375.0, 63.0}}, label: 'Arc Tracker, navigation', Focused
+                            Button, 0x108896f80, {{6.0, 606.0}, {74.0, 62.0}}, label: 'Today', Focused
+                            Button, 0x108897200, {{79.0, 606.0}, {73.0, 62.0}}, label: 'Progress', Focused
+                            Button, 0x108896d00, {{151.0, 606.0}, {73.0, 62.0}}, label: 'Archetypes', Focused
+                            Button, 0x108897840, {{223.0, 606.0}, {74.0, 62.0}}, label: 'Setup', Focused
+                            Button, 0x1088961c0, {{295.0, 606.0}, {74.0, 62.0}}, label: 'Start Here', Focused
+                        Other, 0x108896bc0, {{0.0, 84.0}, {203.0, 37.0}}, Focused
+                          StaticText, 0x108896e40, {{2.0, 89.0}, {199.0, 25.0}}, label: 'AI-STATUS=available', value: AI-STATUS=available, Focused
+              Other, 0x108895cc0, {{342.0, 20.0}, {30.0, 647.0}}, label: 'Vertical scroll bar, 5 pages', value: 5%
+                Other, 0x1088966c0, {{369.0, 46.0}, {3.0, 159.0}}
+              Other, 0x108895900, {{0.0, 634.0}, {375.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                Other, 0x108895540, {{3.0, 661.0}, {366.0, 3.0}}
+              Other, 0x108895a40, {{342.0, 20.0}, {30.0, 647.0}}, label: 'Vertical scroll bar, 5 pages', value: 5%
+                Other, 0x108895680, {{369.0, 46.0}, {3.0, 159.0}}
+              Other, 0x108895b80, {{0.0, 634.0}, {375.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                Other, 0x108894f00, {{3.0, 661.0}, {366.0, 3.0}}
+    Window, 0x115e48000, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x115e48140, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x115e48280, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x10887ea80, pid: 15625, label: 'Arc Tracker'
+Query chain:
+ →Find: Target Application 'com.animemindset.arctracker'
+  Output: {
+    Application, 0x115e483c0, pid: 15625, label: 'Arc Tracker'
+  }
