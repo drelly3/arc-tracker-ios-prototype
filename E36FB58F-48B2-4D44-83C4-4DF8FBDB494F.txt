@@ -1,0 +1,154 @@
+Application, 0x107d0f200, pid: 16736, label: 'Arc Tracker' <App element pid: 16736>
+  Window (Main), 0x107c51a40, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 16736, elementOrHash.elementID: 4335405056.5>
+    Other, 0x107c2f980, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 16736, elementOrHash.elementID: 4383973376.7>
+      Other, 0x107c2f480, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 16736, elementOrHash.elementID: 4384572672.9>
+        WebView, 0x107c2ee40, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 16736, elementOrHash.elementID: 4384964608.11>
+          WebView, 0x107c2f200, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 16736, elementOrHash.elementID: 4335321088.12>
+            WebView, 0x107c2f340, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 16736, elementOrHash.elementID: 4335779840.3>
+              Other, 0x107c2ea80, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 16736, elementOrHash.elementID: 12911062275155097561.9999>
+                Other, 0x107c2e800, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 16916, elementOrHash.elementID: 4389898736.3>
+                  Other, 0x107c2ed00, {{0.0, -3125.0}, {440.0, 956.0}} <AX element pid: 16916, elementOrHash.elementID: 4447255808.6>
+                    Other, 0x107c2f700, {{0.0, -3125.0}, {440.0, 4081.0}}, label: 'Arc Tracker | Kaminari', Focused <AX element pid: 16916, elementOrHash.elementID: 4447252288.7>
+                      Other, 0x107c2dcc0, {{0.0, -3125.0}, {440.0, 4081.0}}, label: 'main', Focused <AX element pid: 16916, elementOrHash.elementID: 4447230240.8>
+                        Other, 0x107c2fac0, {{22.0, -3125.0}, {396.0, 228.0}}, label: 'section header', Focused <AX element pid: 16916, elementOrHash.elementID: 4447275680.10>
+                          StaticText, 0x107c2de00, {{56.0, -3019.0}, {181.0, 36.0}}, label: 'ARC TRACKER', value: ARC TRACKER, Focused <AX element pid: 16916, elementOrHash.elementID: 4447281984.52>
+                          StaticText, 0x107c2da40, {{76.0, -2955.0}, {70.0, 24.0}}, label: 'Reactor', value: Reactor, Focused <AX element pid: 16916, elementOrHash.elementID: 4447282112.53>
+                          StaticText, 0x107c2c8c0, {{156.0, -2955.0}, {16.0, 24.0}}, label: '·', value:  · , Focused <AX element pid: 16916, elementOrHash.elementID: 4447282144.54>
+                          StaticText, 0x107c2c140, {{182.0, -2954.0}, {35.0, 24.0}}, label: '🔥0', value: 🔥0, Focused <AX element pid: 16916, elementOrHash.elementID: 4447282208.55>
+                        Other, 0x107c2d180, {{22.0, -2871.0}, {396.0, 38.0}}, label: 'Progress', value: 2, Focused <AX element pid: 16916, elementOrHash.elementID: 4447342304.127>
+                          StaticText, 0x107c2e080, {{22.0, -2871.0}, {119.0, 38.0}}, label: 'Progress', value: Progress, Focused <AX element pid: 16916, elementOrHash.elementID: 4447271648.200>
+                        Other, 0x107c2d2c0, {{22.0, -2828.0}, {396.0, 49.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447338624.128>
+                          StaticText, 0x107c2d040, {{22.0, -2828.0}, {390.0, 49.0}}, label: 'Worked out from your daily log. No math on you.', value: Worked out from yo..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447271104.201>
+                        Image, 0x107c2ebc0, {{48.0, -2720.0}, {105.0, 105.0}}, label: '0% to Analyst', Focused <AX element pid: 16916, elementOrHash.elementID: 4447348384.129>
+                        Other, 0x107c2e300, {{175.0, -2729.0}, {217.0, 21.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447342016.130>
+                          StaticText, 0x107c2e1c0, {{175.0, -2729.0}, {144.0, 20.0}}, label: 'THE STRATEGIST', value: THE STRATEGIST, Focused <AX element pid: 16916, elementOrHash.elementID: 4447344032.202>
+                        Other, 0x107c2cdc0, {{175.0, -2710.0}, {217.0, 48.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447348800.131>
+                          StaticText, 0x107c2d900, {{175.0, -2710.0}, {139.0, 48.0}}, label: 'Reactor', value: Reactor, Focused <AX element pid: 16916, elementOrHash.elementID: 4447307776.203>
+                        Other, 0x107c2df40, {{175.0, -2657.0}, {217.0, 25.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447350400.132>
+                          StaticText, 0x107c2d7c0, {{175.0, -2657.0}, {61.0, 25.0}}, label: '0% to', value: 0% to , Focused <AX element pid: 16916, elementOrHash.elementID: 4447317952.204>
+                          StaticText, 0x107c2d680, {{235.0, -2657.0}, {75.0, 25.0}}, label: 'Analyst', value: Analyst, Focused <AX element pid: 16916, elementOrHash.elementID: 4447307840.205>
+                        Other, 0x107c2cb40, {{175.0, -2631.0}, {217.0, 25.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447348928.133>
+                          StaticText, 0x107c2fe80, {{175.0, -2630.0}, {152.0, 23.0}}, label: '10 more full clears', value: 10 more full clears, Focused <AX element pid: 16916, elementOrHash.elementID: 4447317664.206>
+                        Other, 0x107c2fd40, {{61.0, -2514.0}, {38.0, 14.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447349312.134>
+                          StaticText, 0x107c2f840, {{61.0, -2514.0}, {38.0, 14.0}}, label: 'Reactor', value: Reactor, Focused <AX element pid: 16916, elementOrHash.elementID: 4447306720.207>
+                        Other, 0x107c2ef80, {{131.0, -2514.0}, {38.0, 14.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447340896.135>
+                          StaticText, 0x107c2fc00, {{131.0, -2514.0}, {38.0, 14.0}}, label: 'Analyst', value: Analyst, Focused <AX element pid: 16916, elementOrHash.elementID: 4447315808.208>
+                        Other, 0x107c2f0c0, {{198.0, -2514.0}, {44.0, 14.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447344800.136>
+                          StaticText, 0x107c2e940, {{198.0, -2514.0}, {44.0, 14.0}}, label: 'Operator', value: Operator, Focused <AX element pid: 16916, elementOrHash.elementID: 4447313888.209>
+                        Other, 0x107d60000, {{268.0, -2514.0}, {45.0, 14.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447346688.137>
+                          StaticText, 0x107d60140, {{268.0, -2514.0}, {45.0, 14.0}}, label: 'Tactician', value: Tactician, Focused <AX element pid: 16916, elementOrHash.elementID: 4447311616.210>
+                        Other, 0x107d60280, {{328.0, -2514.0}, {64.0, 14.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447344768.138>
+                          StaticText, 0x107d603c0, {{328.0, -2514.0}, {64.0, 14.0}}, label: 'Grandmaster', value: Grandmaster, Focused <AX element pid: 16916, elementOrHash.elementID: 4447313504.211>
+                        Other, 0x107d60500, {{40.0, -2441.0}, {87.0, 41.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447339712.139>
+                          StaticText, 0x107d60640, {{40.0, -2441.0}, {60.0, 41.0}}, label: '🔥 0', value: 🔥 0, Focused <AX element pid: 16916, elementOrHash.elementID: 4447310368.212>
+                        Other, 0x107d60780, {{40.0, -2401.0}, {87.0, 45.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447340704.140>
+                          StaticText, 0x107d608c0, {{40.0, -2401.0}, {61.0, 45.0}}, label: 'Current streak', value: Current streak, Focused <AX element pid: 16916, elementOrHash.elementID: 4447308224.213>
+                        Other, 0x107d60a00, {{176.0, -2441.0}, {87.0, 41.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447341024.141>
+                          StaticText, 0x107d60b40, {{176.0, -2441.0}, {21.0, 41.0}}, label: '0', value: 0, Focused <AX element pid: 16916, elementOrHash.elementID: 4447310048.214>
+                        Other, 0x107d60c80, {{176.0, -2401.0}, {87.0, 45.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447352864.142>
+                          StaticText, 0x107d60dc0, {{176.0, -2401.0}, {65.0, 45.0}}, label: 'Longest streak', value: Longest streak, Focused <AX element pid: 16916, elementOrHash.elementID: 4447318336.215>
+                        Other, 0x107d60f00, {{313.0, -2441.0}, {87.0, 41.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447350880.143>
+                          StaticText, 0x107d61040, {{313.0, -2441.0}, {21.0, 41.0}}, label: '0', value: 0, Focused <AX element pid: 16916, elementOrHash.elementID: 4447316864.216>
+                        Other, 0x107d61180, {{313.0, -2401.0}, {87.0, 23.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447340800.144>
+                          StaticText, 0x107d612c0, {{313.0, -2401.0}, {81.0, 23.0}}, label: 'Full clears', value: Full clears, Focused <AX element pid: 16916, elementOrHash.elementID: 4447309408.217>
+                        Other, 0x107d61400, {{48.0, -2292.0}, {344.0, 21.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447350112.145>
+                          StaticText, 0x107d61540, {{48.0, -2292.0}, {62.0, 20.0}}, label: 'COACH', value: COACH, Focused <AX element pid: 16916, elementOrHash.elementID: 4447341920.218>
+                        Other, 0x107d61680, {{48.0, -2272.0}, {344.0, 53.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447350912.146>
+                          StaticText, 0x107d617c0, {{48.0, -2270.0}, {208.0, 23.0}}, label: 'Coach check-ins are on.', value: Coach check-ins ar..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447320320.219>
+                          StaticText, 0x107d61900, {{48.0, -2270.0}, {318.0, 49.0}}, label: 'You can turn them off in Setup.', value:  You can turn them..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447316000.220>
+                        Button, 0x107d61a40, {{48.0, -2220.0}, {97.0, 55.0}}, label: 'Got it', Focused <AX element pid: 16916, elementOrHash.elementID: 4447343488.147>
+                        Other, 0x107d61b80, {{48.0, -2149.0}, {344.0, 27.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447345568.148>
+                          StaticText, 0x107d61cc0, {{48.0, -2147.0}, {338.0, 23.0}}, label: 'Add a habit in Setup to get a coach note.', value: Add a habit in Set..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447322016.221>
+                        Other, 0x107d61e00, {{48.0, -2050.0}, {344.0, 21.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447350496.149>
+                          StaticText, 0x107d61f40, {{48.0, -2050.0}, {179.0, 20.0}}, label: 'CHARACTER PROFILE', value: CHARACTER PROFILE, Focused <AX element pid: 16916, elementOrHash.elementID: 4447343584.222>
+                        Other, 0x107d62080, {{48.0, -2028.0}, {344.0, 53.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447349632.150>
+                          StaticText, 0x107d621c0, {{48.0, -2026.0}, {341.0, 49.0}}, label: 'Shaped by what you actually do. It grows every day you show up.', value: Shaped by what you..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447309216.223>
+                        StaticText, 0x107d62300, {{48.0, -1946.0}, {99.0, 26.0}}, label: 'Discipline', value: Discipline, Focused <AX element pid: 16916, elementOrHash.elementID: 4447344256.151>
+                        StaticText, 0x107d62440, {{323.0, -1946.0}, {63.0, 27.0}}, label: 'Level 1', value: Level 1, Focused <AX element pid: 16916, elementOrHash.elementID: 4447350464.152>
+                        StaticText, 0x107d62580, {{48.0, -1895.0}, {119.0, 41.0}}, label: 'From your non-negotiable', value: From your non-nego..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447349152.153>
+                        StaticText, 0x107d626c0, {{244.0, -1895.0}, {115.0, 41.0}}, label: 'No change this week', value: No change this week, Focused <AX element pid: 16916, elementOrHash.elementID: 4447341376.154>
+                        StaticText, 0x107d62800, {{48.0, -1826.0}, {126.0, 26.0}}, label: 'Consistency', value: Consistency, Focused <AX element pid: 16916, elementOrHash.elementID: 4447351488.155>
+                        StaticText, 0x107d62940, {{323.0, -1826.0}, {63.0, 27.0}}, label: 'Level 1', value: Level 1, Focused <AX element pid: 16916, elementOrHash.elementID: 4447352032.156>
+                        StaticText, 0x107d62a80, {{48.0, -1775.0}, {152.0, 41.0}}, label: 'From full clears and streaks', value: From full clears a..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447345696.157>
+                        StaticText, 0x107d62bc0, {{249.0, -1775.0}, {115.0, 41.0}}, label: 'No change this week', value: No change this week, Focused <AX element pid: 16916, elementOrHash.elementID: 4447343872.158>
+                        StaticText, 0x107d62d00, {{48.0, -1705.0}, {86.0, 26.0}}, label: 'Courage', value: Courage, Focused <AX element pid: 16916, elementOrHash.elementID: 4447349408.159>
+                        StaticText, 0x107d62e40, {{323.0, -1705.0}, {63.0, 27.0}}, label: 'Level 1', value: Level 1, Focused <AX element pid: 16916, elementOrHash.elementID: 4447350080.160>
+                        StaticText, 0x107d62f80, {{48.0, -1654.0}, {200.0, 41.0}}, label: 'From weakness check-ins and challenges', value: From weakness chec..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447340544.161>
+                        StaticText, 0x107d630c0, {{281.0, -1654.0}, {84.0, 41.0}}, label: 'No change this week', value: No change this week, Focused <AX element pid: 16916, elementOrHash.elementID: 4447340832.162>
+                        StaticText, 0x107d63200, {{48.0, -1585.0}, {61.0, 26.0}}, label: 'Focus', value: Focus, Focused <AX element pid: 16916, elementOrHash.elementID: 4447351584.163>
+                        StaticText, 0x107d63340, {{323.0, -1585.0}, {63.0, 27.0}}, label: 'Level 1', value: Level 1, Focused <AX element pid: 16916, elementOrHash.elementID: 4447342752.164>
+                        StaticText, 0x107d63480, {{48.0, -1534.0}, {189.0, 41.0}}, label: 'From habits 2 and 3, and win lines', value: From habits 2 and ..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447339872.165>
+                        StaticText, 0x107d635c0, {{265.0, -1534.0}, {116.0, 41.0}}, label: 'No change this week', value: No change this week, Focused <AX element pid: 16916, elementOrHash.elementID: 4447348768.166>
+                        Image, 0x107d63700, {{48.0, -1407.0}, {91.0, 91.0}}, label: 'Level 1, 0 of 100 XP', Focused <AX element pid: 16916, elementOrHash.elementID: 4447339840.167>
+                        StaticText, 0x107d63840, {{158.0, -1401.0}, {76.0, 32.0}}, label: 'Level 1', value: Level 1, Focused <AX element pid: 16916, elementOrHash.elementID: 4447348832.168>
+                        StaticText, 0x107d63980, {{158.0, -1367.0}, {79.0, 45.0}}, label: '100 XP to Level 2', value: 100 XP to Level 2, Focused <AX element pid: 16916, elementOrHash.elementID: 4447351552.169>
+                        StaticText, 0x107d63ac0, {{375.0, -1390.0}, {17.0, 32.0}}, label: '0', value: 0, Focused <AX element pid: 16916, elementOrHash.elementID: 4447351104.170>
+                        StaticText, 0x107d63c00, {{290.0, -1356.0}, {102.0, 23.0}}, label: 'XP to spend', value: XP to spend, Focused <AX element pid: 16916, elementOrHash.elementID: 4447350016.171>
+                        Other, 0x107d63d40, {{48.0, -1245.0}, {344.0, 21.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447350208.172>
+                          StaticText, 0x107d63e80, {{48.0, -1245.0}, {97.0, 20.0}}, label: 'WEAKNESS', value: WEAKNESS, Focused <AX element pid: 16916, elementOrHash.elementID: 4447346144.224>
+                        Other, 0x107d3c000, {{65.0, -1198.0}, {132.0, 41.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447338912.173>
+                          StaticText, 0x107d3c140, {{65.0, -1198.0}, {21.0, 41.0}}, label: '0', value: 0, Focused <AX element pid: 16916, elementOrHash.elementID: 4447309376.225>
+                        Other, 0x107d3c280, {{65.0, -1158.0}, {132.0, 23.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447343296.174>
+                          StaticText, 0x107d3c3c0, {{65.0, -1158.0}, {115.0, 23.0}}, label: 'Current streak', value: Current streak, Focused <AX element pid: 16916, elementOrHash.elementID: 4447312064.226>
+                        Other, 0x107d3c500, {{243.0, -1198.0}, {132.0, 41.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447350976.175>
+                          StaticText, 0x107d3c640, {{243.0, -1198.0}, {21.0, 41.0}}, label: '0', value: 0, Focused <AX element pid: 16916, elementOrHash.elementID: 4447317216.227>
+                        Other, 0x107d3c780, {{243.0, -1158.0}, {132.0, 23.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447349600.176>
+                          StaticText, 0x107d3c8c0, {{243.0, -1158.0}, {85.0, 23.0}}, label: 'Total done', value: Total done, Focused <AX element pid: 16916, elementOrHash.elementID: 4447308192.228>
+                        Other, 0x107d3ca00, {{48.0, -1111.0}, {344.0, 53.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447338848.177>
+                          StaticText, 0x107d3cb40, {{48.0, -1109.0}, {342.0, 49.0}}, label: '10 weakness check-ins unlocks your first badge.', value: 10 weakness check-..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447321568.229>
+                        Other, 0x107d3cc80, {{48.0, -986.0}, {344.0, 47.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447342976.178>
+                          StaticText, 0x107d3cdc0, {{48.0, -986.0}, {342.0, 47.0}}, label: 'Last 30 days — brighter means more of what was due got done', value: Last 30 days — bri..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447320480.230>
+                        Other, 0x107d3cf00, {{22.0, -824.0}, {396.0, 38.0}}, label: 'Your arc in pictures', value: 2, Focused <AX element pid: 16916, elementOrHash.elementID: 4447341088.179>
+                          StaticText, 0x107d3d040, {{22.0, -824.0}, {263.0, 38.0}}, label: 'Your arc in pictures', value: Your arc in pictures, Focused <AX element pid: 16916, elementOrHash.elementID: 4447321024.231>
+                        Other, 0x107d3d180, {{48.0, -754.0}, {344.0, 116.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447343392.180>
+                          StaticText, 0x107d3d2c0, {{48.0, -752.0}, {305.0, 53.0}}, label: 'Add a photo or video of your non-negotiable on the', value: Add a photo or vid..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447306336.232>
+                          StaticText, 0x107d3d400, {{209.0, -723.0}, {58.0, 24.0}}, label: 'Today', value: Today, Focused <AX element pid: 16916, elementOrHash.elementID: 4447308544.233>
+                          StaticText, 0x107d3d540, {{48.0, -723.0}, {319.0, 82.0}}, label: 'tab. Every one lands here, so you can scroll back and see how far you’ve come.', value:  tab. Every one la..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447311680.234>
+                        Button, 0x107d3d680, {{48.0, -622.0}, {161.0, 52.0}}, label: 'Go to Today →', Focused <AX element pid: 16916, elementOrHash.elementID: 4447347808.181>
+                        Other, 0x107d3d7c0, {{22.0, -510.0}, {396.0, 74.0}}, label: 'Weekly Arc Review: reflect and adjust', value: 2, Focused <AX element pid: 16916, elementOrHash.elementID: 4447352672.182>
+                          StaticText, 0x107d3d900, {{22.0, -510.0}, {357.0, 74.0}}, label: 'Weekly Arc Review: reflect and adjust', value: Weekly Arc Review:..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447309664.235>
+                        Other, 0x107d3da40, {{22.0, -431.0}, {396.0, 73.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447346016.183>
+                          StaticText, 0x107d3db80, {{22.0, -431.0}, {368.0, 73.0}}, label: 'Your report says what happened. This is where you work out why, and set up next week.', value: Your report says w..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447319008.236>
+                        Other, 0x107d3dcc0, {{48.0, -307.0}, {344.0, 23.0}}, label: 'What worked this week?', Focused <AX element pid: 16916, elementOrHash.elementID: 4447229376.184>
+                          StaticText, 0x107d3de00, {{48.0, -307.0}, {208.0, 23.0}}, label: 'What worked this week?', value: What worked this w..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447307680.237>
+                        TextView, 0x107d3df40, {{48.0, -278.0}, {344.0, 87.0}}, label: 'What worked this week?', Focused <AX element pid: 16916, elementOrHash.elementID: 4447225216.185>
+                        Other, 0x107d3e080, {{48.0, -169.0}, {344.0, 23.0}}, label: 'Wins worth remembering', Focused <AX element pid: 16916, elementOrHash.elementID: 4447224608.186>
+                          StaticText, 0x107d3e1c0, {{48.0, -169.0}, {216.0, 23.0}}, label: 'Wins worth remembering', value: Wins worth remembe..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447229760.238>
+                        TextView, 0x107d3e300, {{48.0, -140.0}, {344.0, 87.0}}, label: 'Wins worth remembering', Focused <AX element pid: 16916, elementOrHash.elementID: 4447229344.187>
+                        Other, 0x107d3e440, {{48.0, -31.0}, {344.0, 45.0}}, label: 'What got in the way, and what will you do about it?', Focused <AX element pid: 16916, elementOrHash.elementID: 4447229312.188>
+                          StaticText, 0x107d3e580, {{48.0, -31.0}, {324.0, 45.0}}, label: 'What got in the way, and what will you do about it?', value: What got in the wa..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447289056.239>
+                        TextView, 0x107d3e6c0, {{48.0, 20.0}, {344.0, 87.0}}, label: 'What got in the way, and what will you do about it?', Focused <AX element pid: 16916, elementOrHash.elementID: 4447225696.189>
+                        Other, 0x107d3e800, {{48.0, 129.0}, {344.0, 45.0}}, label: 'Next week’s commitments: does a habit need to get easier, harder, or swapped?', Focused <AX element pid: 16916, elementOrHash.elementID: 4447225760.190>
+                          StaticText, 0x107d3e940, {{48.0, 129.0}, {337.0, 45.0}}, label: 'Next week’s commitments: does a habit need to get easier, harder, or swapped?', value: Next week’s commit..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447273824.240>
+                        TextView, 0x107d3ea80, {{48.0, 180.0}, {344.0, 87.0}}, label: 'Next week’s commitments: does a habit need to get easier, harder, or swapped?', Focused <AX element pid: 16916, elementOrHash.elementID: 4447225792.191>
+                        Button, 0x107d3ebc0, {{48.0, 289.0}, {265.0, 55.0}}, label: 'Save this week’s review', Focused <AX element pid: 16916, elementOrHash.elementID: 4447341568.192>
+                        Button, 0x107d3ed00, {{48.0, 355.0}, {225.0, 61.0}}, label: 'Adjust my habits →', Focused <AX element pid: 16916, elementOrHash.elementID: 4447345056.193>
+                        Other, 0x107d3ee40, {{22.0, 492.0}, {80.0, 38.0}}, label: 'Notes', value: 2, Focused <AX element pid: 16916, elementOrHash.elementID: 4447340736.194>
+                          StaticText, 0x107d3ef80, {{22.0, 492.0}, {80.0, 38.0}}, label: 'Notes', value: Notes, Focused <AX element pid: 16916, elementOrHash.elementID: 4447278080.241>
+                        Button, 0x107d3f0c0, {{283.0, 484.0}, {135.0, 55.0}}, label: 'New note', Focused <AX element pid: 16916, elementOrHash.elementID: 4447348512.195>
+                        Button, 0x107d3f200, {{22.0, 552.0}, {131.0, 46.0}}, label: 'All notes 0', Focused <AX element pid: 16916, elementOrHash.elementID: 4447351072.196>
+                        Button, 0x107d3f340, {{161.0, 552.0}, {107.0, 46.0}}, label: 'Notes 0', Focused <AX element pid: 16916, elementOrHash.elementID: 4447341600.197>
+                        Button, 0x107d3f480, {{277.0, 552.0}, {107.0, 46.0}}, label: '+ Folder', Focused <AX element pid: 16916, elementOrHash.elementID: 4447339488.198>
+                        Other, 0x107d3f5c0, {{48.0, 640.0}, {344.0, 88.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447338560.199>
+                          StaticText, 0x107d3f700, {{48.0, 642.0}, {315.0, 54.0}}, label: 'Plans, lessons, ideas, anything that doesn’t fit in a win line. Tap', value: Plans, lessons, id..., Focused <AX element pid: 16916, elementOrHash.elementID: 4447279840.242>
+                          StaticText, 0x107d3f840, {{297.0, 671.0}, {88.0, 25.0}}, label: 'New note', value: New note, Focused <AX element pid: 16916, elementOrHash.elementID: 4447275488.243>
+                          StaticText, 0x107d3f980, {{48.0, 700.0}, {109.0, 25.0}}, label: 'to start one.', value: to start one., Focused <AX element pid: 16916, elementOrHash.elementID: 4447282368.244>
+                        Other, 0x107d3fac0, {{0.0, 854.0}, {440.0, 102.0}}, label: 'Arc Tracker, navigation', Focused <AX element pid: 16916, elementOrHash.elementID: 4447276608.45>
+                          Button, 0x107d3fc00, {{6.0, 855.0}, {87.0, 62.0}}, label: 'Today', Focused <AX element pid: 16916, elementOrHash.elementID: 4447306784.81>
+                          Button, 0x107d3fd40, {{92.0, 855.0}, {86.0, 62.0}}, label: 'Progress', Focused <AX element pid: 16916, elementOrHash.elementID: 4447306816.82>
+                          Button, 0x107d3fe80, {{177.0, 855.0}, {86.0, 62.0}}, label: 'Archetypes', Focused <AX element pid: 16916, elementOrHash.elementID: 4447306912.83>
+                          Button, 0x115178000, {{262.0, 855.0}, {86.0, 62.0}}, label: 'Setup', Focused <AX element pid: 16916, elementOrHash.elementID: 4447306944.84>
+                          Button, 0x115178140, {{347.0, 855.0}, {87.0, 62.0}}, label: 'Start Here', Focused <AX element pid: 16916, elementOrHash.elementID: 4447306976.85>
+                      Other, 0x115178280, {{0.0, 84.0}, {203.0, 37.0}}, Focused <AX element pid: 16916, elementOrHash.elementID: 4447276800.9>
+                        StaticText, 0x1151783c0, {{2.0, 89.0}, {199.0, 25.0}}, label: 'AI-STATUS=available', value: AI-STATUS=available, Focused <AX element pid: 16916, elementOrHash.elementID: 4447281632.51>
+            Other, 0x115178500, {{407.0, 62.0}, {30.0, 832.0}}, label: 'Vertical scroll bar, 5 pages', value: 100% <AX element pid: 16736, elementOrHash.elementID: 5155341312.17>
+              Other, 0x115178640, {{434.0, 697.7}, {3.0, 193.3}} <AX element pid: 16736, elementOrHash.elementID: 4383409024.19>
+            Other, 0x115178780, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0% <AX element pid: 16736, elementOrHash.elementID: 5155340800.18>
+              Other, 0x1151788c0, {{65.0, 950.0}, {310.0, 3.0}} <AX element pid: 16736, elementOrHash.elementID: 4383409920.20>
+            Other, 0x115178a00, {{407.0, 62.0}, {30.0, 832.0}}, label: 'Vertical scroll bar, 5 pages', value: 100% <AX element pid: 16736, elementOrHash.elementID: 5155341312.17>
+              Other, 0x115178b40, {{434.0, 697.7}, {3.0, 193.3}} <AX element pid: 16736, elementOrHash.elementID: 4383409024.19>
+            Other, 0x115178c80, {{62.0, 923.0}, {316.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0% <AX element pid: 16736, elementOrHash.elementID: 5155340800.18>
+              Other, 0x115178dc0, {{65.0, 950.0}, {310.0, 3.0}} <AX element pid: 16736, elementOrHash.elementID: 4383409920.20>
+  Window, 0x115178f00, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 16736, elementOrHash.elementID: 4335353856.6>
+    Other, 0x115179040, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 16736, elementOrHash.elementID: 4383961344.8>
+      Other, 0x115179180, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 16736, elementOrHash.elementID: 4336760832.10>
