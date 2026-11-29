@@ -1,5 +1,5 @@
 name: Unified candidate simulator check (autosave, tabs, coach states)
-# dynamic type prototype round 6 (def, xl, ax)
+# dynamic type prototype round 7 (welcome overlay capture, def and ax)
 on:
   push:
     branches: [release-ios-unified-candidate, ai-dynamic-type-proto]
@@ -26,7 +26,7 @@ jobs:
       matrix:
         variant: [stub]
         device: [promax, se]
-        size: [def, xl, ax]
+        size: [def, ax]
     permissions:
       contents: write
     steps:
@@ -214,7 +214,11 @@ jobs:
               }
 
               func testEmptyHabitState() throws {
+                  shot("00a-test-start")
+                  usleep(700000)
+                  shot("00b-after-0.7s")
                   XCTAssertTrue(app.buttons["Progress"].waitForExistence(timeout: 40), "tracker opens with the nav bar")
+                  shot("00c-nav-exists")
                   sleep(2)
                   shot("01-first-screen")
                   tapNav("Progress")
