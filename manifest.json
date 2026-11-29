@@ -1,0 +1,25 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F3C9CFA4-3F4D-4A8A-8BE0-A69DCF493B16",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "17388E61-CBC8-4A47-8417-2AA6AD67807A.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-29 at 01.46.00 AM.mp4",
+        "timestamp" : 1795916760.442
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F3C9CFA4-3F4D-4A8A-8BE0-A69DCF493B16",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "7D2F278A-6B59-44CF-9382-FBAA04D98ABE.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Complete Issue Description.txt"
+      }
+    ],
+    "testIdentifier" : "AppUITests/testEmptyHabitState()",
+    "testIdentifierURL" : "test://com.apple.xcode/App/AppUITests/AppUITests/testEmptyHabitState"
+  }
+]
