@@ -280,6 +280,7 @@
   .arc-root .emblem[data-tier="4"]{--glow-a:.55;--gray:0;--icon-op:1;}
   .arc-root .emblem[data-tier="4"] .ring-outer{animation:emblemspin 7s linear infinite;}
   .arc-root .emblem[data-tier="4"] .glow{animation:emblempulse 2.1s ease-in-out infinite;}
+  @media (prefers-reduced-motion: reduce){ .arc-root .emblem[data-tier="4"] .ring-outer, .arc-root .emblem[data-tier="4"] .glow{animation:none;} }
   @keyframes emblemspin{to{transform:rotate(360deg);}}
   @keyframes emblempulse{0%,100%{opacity:1;}50%{opacity:.65;}}
   .arc-root .emblem-name{font-size:10px;font-weight:600;color:var(--text-dim);text-align:center;line-height:1.25;}
