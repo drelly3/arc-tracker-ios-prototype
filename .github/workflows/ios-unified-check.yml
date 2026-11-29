@@ -1,5 +1,5 @@
 name: Unified candidate simulator check (autosave, tabs, coach states)
-# dynamic type prototype round 4
+# dynamic type prototype round 5 (def, mid, ax)
 on:
   push:
     branches: [release-ios-unified-candidate, ai-dynamic-type-proto]
@@ -26,7 +26,7 @@ jobs:
       matrix:
         variant: [stub]
         device: [promax, se]
-        size: [ax]
+        size: [def, mid, ax]
     permissions:
       contents: write
     steps:
@@ -219,6 +219,7 @@ jobs:
                   shot("01-first-screen")
                   tapNav("Progress")
                   sleep(3)
+                  shot("02a-progress-top")
                   let line = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "Add a habit in Setup")).firstMatch
                   let present = line.waitForExistence(timeout: 15)
                   print("EMPTY-HABIT-LINE-PRESENT=\(present)")
@@ -431,7 +432,7 @@ jobs:
       - name: Set the largest accessibility text size (simulator setting)
         run: |
           set -e
-          xcrun simctl ui "$UDID" content_size accessibility-extra-extra-extra-large
+          case "${{ matrix.size }}" in def) CS=large;; mid) CS=accessibility-medium;; *) CS=accessibility-extra-extra-extra-large;; esac; xcrun simctl ui "$UDID" content_size $CS
           echo "content size now: $(xcrun simctl ui "$UDID" content_size)"
           sleep 3
 
@@ -505,7 +506,7 @@ jobs:
           set -e
           git config user.email "ci@localhost"
           git config user.name "ci"
-          BR="unified-check-${{ matrix.variant }}-${{ matrix.device }}-axxxl-${{ github.run_id }}"
+          BR="unified-check-${{ matrix.variant }}-${{ matrix.device }}-${{ matrix.size }}-${{ github.run_id }}"
           echo "BRANCH=$BR" >> "$GITHUB_ENV"
           rm -rf /tmp/shotpush && mkdir -p /tmp/shotpush
           cd /tmp/shotpush
