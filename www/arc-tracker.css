@@ -2,7 +2,7 @@
    tracker keeps its own look (Space Grotesk + Inter, its own palette) without touching the rest of the site. */
 .arc-root{
   --bg:#121826; --bg-elev:#18202F; --surface:#1D2638; --surface-2:#263149;
-    --border:rgba(255,255,255,0.13); --text:#F4F7FB; --text-dim:#B4BED0; --text-faint:#808AA0;
+    --border:rgba(255,255,255,0.13); --text:#F4F7FB; --text-dim:#B4BED0; --text-faint:#949EB3;
     --accent:#2BDCFF; --accent-soft:rgba(43,220,255,0.16); --gold:#FFC857; --gold-soft:rgba(255,200,87,0.16);
     --danger:#FF8A80; --success:#6BF09A; --radius:8px;
     --font-display:'Space Grotesk', sans-serif; --font-body:'Inter', sans-serif;
