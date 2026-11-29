@@ -232,10 +232,19 @@ jobs:
                   let ask = app.staticTexts["Who are you trying to become?"]
                   let okA = ask.waitForExistence(timeout: 30)
                   print("FIRSTRUN-ASK-VISIBLE=\(okA)")
-                  shot("F-1-ask-\(okA)")
-                  app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+                  shot("F-1a-ask-found-\(okA)")
                   sleep(3)
-                  shot("F-2-picker")
+                  shot("F-1b-ask-after3s")
+                  let cont = app.staticTexts["Tap to continue"]
+                  let okC = cont.waitForExistence(timeout: 10)
+                  print("FIRSTRUN-CONTINUE-VISIBLE=\(okC)")
+                  shot("F-1c-continue-\(okC)")
+                  if okC { cont.tap() }
+                  let pick = app.staticTexts["Which one are you?"]
+                  let okP = pick.waitForExistence(timeout: 15)
+                  print("FIRSTRUN-PICKER-VISIBLE=\(okP)")
+                  sleep(2)
+                  shot("F-2-picker-\(okP)")
                   for i in 1...3 { dragScroll(); shot("F-3-scroll-" + String(i)) }
               }
 
