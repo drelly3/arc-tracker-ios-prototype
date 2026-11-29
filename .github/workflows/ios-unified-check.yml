@@ -316,10 +316,12 @@ jobs:
                   sleep(2)
                   // Quest: type, dismiss keyboard, scroll to Save, tap it
                   if tryTap("Main Quest", "QUEST") {
-                      let goal = app.textFields.matching(NSPredicate(format: "placeholderValue CONTAINS[c] %@", "half marathon")).firstMatch
+                      let goal = app.textFields.matching(NSPredicate(format: "value CONTAINS[c] %@ OR label CONTAINS[c] %@ OR placeholderValue CONTAINS[c] %@", "half marathon", "half marathon", "half marathon")).firstMatch
                       print("P-QUEST-GOAL-FIELD=\(goal.waitForExistence(timeout: 6))")
                       if goal.exists { goal.tap(); sleep(1) }
-                      app.typeText(q); sleep(1)
+                      print("P-KEYBOARD-UP-QUEST=\(app.keyboards.count)")
+                      if app.keyboards.count > 0 { app.typeText(q) }
+                      sleep(1)
                       shot("P-1a-quest-typed")
                       let dn = app.buttons.matching(NSPredicate(format: "label == %@", "Done")).firstMatch
                       if dn.exists { dn.tap(); sleep(1) }
@@ -340,7 +342,10 @@ jobs:
                   print("P-FOLDER-CHIP-EXISTS=\(fold.exists) HITTABLE=\(fold.isHittable)")
                   if nn.isHittable { nn.tap(); sleep(2) }
                   shot("P-3a-note-editor-open")
-                  app.typeText(nt); sleep(1)
+                  if app.keyboards.count == 0 { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap(); sleep(1) }
+                  print("P-KEYBOARD-UP-NOTE=\(app.keyboards.count)")
+                  if app.keyboards.count > 0 { app.typeText(nt) }
+                  sleep(1)
                   shot("P-3b-note-typed")
                   let sel = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Folder")).firstMatch
                   print("P-FOLDER-SELECT-EXISTS=\(sel.waitForExistence(timeout: 5))")
