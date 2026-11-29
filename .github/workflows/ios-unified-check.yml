@@ -330,6 +330,11 @@ jobs:
                       shot("P-1b-quest-before-save")
                       if save.exists { save.tap(); sleep(2) }
                       shot("P-1c-quest-after-save")
+                      for _ in 0..<7 {
+                          app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).press(forDuration: 0.15, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85)))
+                          usleep(400000)
+                      }
+                      shot("P-1d-quest-card-top")
                   }
                   // Note: create, type, open folder select, close
                   tapNav("Progress")
@@ -337,7 +342,14 @@ jobs:
                   print("P-NEWNOTE-HITTABLE=\(scrollUntilHittable(nn, 14))")
                   // chip row reachability: swipe the chip row left, look for the Folder chip
                   let chip = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "All notes")).firstMatch
-                  if chip.exists { shot("P-2a-chips-before"); chip.swipeLeft(); sleep(1); shot("P-2b-chips-swiped") }
+                  if chip.exists {
+                      shot("P-2a-chips-before")
+                      let s0 = chip.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                      let s1 = chip.coordinate(withNormalizedOffset: CGVector(dx: -2.5, dy: 0.5))
+                      s0.press(forDuration: 0.1, thenDragTo: s1)
+                      sleep(1)
+                      shot("P-2b-chips-swiped")
+                  }
                   let fold = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "Folder")).firstMatch
                   print("P-FOLDER-CHIP-EXISTS=\(fold.exists) HITTABLE=\(fold.isHittable)")
                   if nn.isHittable { nn.tap(); sleep(2) }
