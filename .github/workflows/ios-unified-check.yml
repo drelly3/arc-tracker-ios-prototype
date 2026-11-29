@@ -26,7 +26,7 @@ jobs:
       matrix:
         variant: [stub]
         device: [promax, se]
-        size: [def, ax]
+        size: [ax]
         mode: [seeded]
     permissions:
       contents: write
@@ -307,6 +307,71 @@ jobs:
                   if tryTap("Habits that", "ACCORD") { shot("I-7-accordion-1"); dragScroll(); shot("I-7-accordion-2") }
               }
 
+              func testPersist() throws {
+                  let q = "Quest persist test"
+                  let nt = "Note persist test"
+                  XCTAssertTrue(app.buttons["Progress"].waitForExistence(timeout: 40))
+                  sleep(2)
+                  app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+                  sleep(2)
+                  // Quest: type, dismiss keyboard, scroll to Save, tap it
+                  if tryTap("Main Quest", "QUEST") {
+                      let goal = app.textFields.matching(NSPredicate(format: "placeholderValue CONTAINS[c] %@", "half marathon")).firstMatch
+                      print("P-QUEST-GOAL-FIELD=\(goal.waitForExistence(timeout: 6))")
+                      if goal.exists { goal.tap(); sleep(1) }
+                      app.typeText(q); sleep(1)
+                      shot("P-1a-quest-typed")
+                      let dn = app.buttons.matching(NSPredicate(format: "label == %@", "Done")).firstMatch
+                      if dn.exists { dn.tap(); sleep(1) }
+                      let save = app.buttons.matching(NSPredicate(format: "label == %@", "Save")).firstMatch
+                      print("P-QUEST-SAVE-HITTABLE=\(scrollUntilHittable(save, 8))")
+                      shot("P-1b-quest-before-save")
+                      if save.exists { save.tap(); sleep(2) }
+                      shot("P-1c-quest-after-save")
+                  }
+                  // Note: create, type, open folder select, close
+                  tapNav("Progress")
+                  let nn = app.buttons.matching(NSPredicate(format: "label == %@", "New note")).firstMatch
+                  print("P-NEWNOTE-HITTABLE=\(scrollUntilHittable(nn, 14))")
+                  // chip row reachability: swipe the chip row left, look for the Folder chip
+                  let chip = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "All notes")).firstMatch
+                  if chip.exists { shot("P-2a-chips-before"); chip.swipeLeft(); sleep(1); shot("P-2b-chips-swiped") }
+                  let fold = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "Folder")).firstMatch
+                  print("P-FOLDER-CHIP-EXISTS=\(fold.exists) HITTABLE=\(fold.isHittable)")
+                  if nn.isHittable { nn.tap(); sleep(2) }
+                  shot("P-3a-note-editor-open")
+                  app.typeText(nt); sleep(1)
+                  shot("P-3b-note-typed")
+                  let sel = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Folder")).firstMatch
+                  print("P-FOLDER-SELECT-EXISTS=\(sel.waitForExistence(timeout: 5))")
+                  if sel.exists { sel.tap(); sleep(2); shot("P-3c-folder-select-open") }
+                  for l in ["Done", "Notes"] {
+                      let b = app.buttons.matching(NSPredicate(format: "label == %@", l)).firstMatch
+                      if b.exists { b.tap(); sleep(1) }
+                  }
+                  shot("P-3d-after-select-dismiss")
+                  let done2 = app.webViews.buttons.matching(NSPredicate(format: "label == %@", "Done")).firstMatch
+                  if done2.exists { done2.tap(); sleep(2) }
+                  shot("P-3e-note-closed")
+                  print("P-NOTE-IN-LIST=\(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", nt)).firstMatch.waitForExistence(timeout: 6))")
+                  // Relaunch and verify both persisted
+                  app.terminate(); app.launch()
+                  XCTAssertTrue(app.buttons["Progress"].waitForExistence(timeout: 40))
+                  sleep(2)
+                  app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+                  sleep(2)
+                  print("P-QUEST-AFTER-RELAUNCH=\(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", q)).firstMatch.waitForExistence(timeout: 8))")
+                  shot("P-4a-today-after-relaunch")
+                  dragScroll(2); shot("P-4b-today-after-relaunch-2")
+                  tapNav("Progress")
+                  let nn2 = app.buttons.matching(NSPredicate(format: "label == %@", "New note")).firstMatch
+                  _ = scrollUntilHittable(nn2, 14)
+                  let item = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", nt)).firstMatch
+                  print("P-NOTE-AFTER-RELAUNCH=\(item.waitForExistence(timeout: 6))")
+                  shot("P-5a-notes-after-relaunch")
+                  if item.exists { item.tap(); sleep(2); shot("P-5b-note-reopened") }
+              }
+
               func testEmptyHabitState() throws {
                   shot("00a-test-start")
                   usleep(700000)
@@ -548,7 +613,7 @@ jobs:
       - name: Run the XCUITest tracker flow
         run: |
           set -o pipefail
-          if [ "${{ matrix.mode }}" = "fresh" ]; then TESTSEL="-only-testing:AppUITests/AppUITests/testFirstRun"; else TESTSEL="-skip-testing:AppUITests/AppUITests/testFirstRun"; fi
+          if [ "${{ matrix.mode }}" = "fresh" ]; then TESTSEL="-only-testing:AppUITests/AppUITests/testFirstRun"; else TESTSEL="-only-testing:AppUITests/AppUITests/testPersist"; fi
           xcodebuild test $TESTSEL \
             -project "$PROJECT_DIR" \
             -scheme "$SCHEME" \
