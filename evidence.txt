@@ -1,0 +1,16 @@
+variant=stub
+storyboard class lines:
+14:                <viewController id="BYZ-38-t0r" customClass="ArcBridgeViewController" customModule="App" sceneMemberID="viewController"/>
+packageClassList:
+['LocalNotificationsPlugin', 'ArcInsightPlugin']
+Xcode 26.6
+Build version 17F113
+deployment targets:
+   6 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+app bundle: 
+error: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/otool-classic: can't open file: /App (No such file or directory)
+no FoundationModels link line
+ls: : No such file or directory
+--- runtime log lines from the plugin ---
+getpwuid_r did not find a match for uid 501
+2026-11-29 01:08:51.006 Df log[12732:0] [com.apple.log:] log run noninteractively, parent: 4713 (launchd_sim), args: 'log' 'show' '--last' '30m' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "ArcInsight"'
