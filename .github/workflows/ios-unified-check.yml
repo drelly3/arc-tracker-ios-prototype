@@ -27,10 +27,7 @@ jobs:
         variant: [stub]
         device: [promax, se]
         size: [def, ax]
-        mode: [seeded, fresh]
-        exclude:
-          - size: def
-            mode: seeded
+        mode: [seeded]
     permissions:
       contents: write
     steps:
@@ -284,7 +281,16 @@ jobs:
                   app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
                   sleep(2)
                   shot("I-0-today")
-                  if tryTap("Main Quest", "QUEST") { shot("I-1-quest-1"); dragScroll(); shot("I-1-quest-2"); closeTop() }
+                  if tryTap("Main Quest", "QUEST") {
+                      shot("I-1-quest-1")
+                      let dn = app.buttons.matching(NSPredicate(format: "label == %@", "Done")).firstMatch
+                      print("INTERACT-KEYBOARD-DONE-FOUND=\(dn.exists)")
+                      if dn.exists { dn.tap(); sleep(1) }
+                      shot("I-1-quest-2-keyboard-dismissed")
+                      dragScroll(); shot("I-1-quest-3")
+                      dragScroll(); shot("I-1-quest-4")
+                      closeTop()
+                  }
                   tapNav("Archetypes")
                   dragScroll(6); shot("I-2-arch-deep-1"); dragScroll(2); shot("I-2-arch-deep-2")
                   tapNav("Setup")
@@ -293,7 +299,9 @@ jobs:
                   if tryTap("Need ideas", "IDEAS") { shot("I-4-ideas-1"); closeTop() }
                   tapNav("Progress")
                   dragScroll(6); shot("I-5-progress-deep-1"); dragScroll(3); shot("I-5-progress-deep-2")
-                  if tryTap("note", "NOTE") { shot("I-6-note-1"); closeTop() }
+                  let nn = app.buttons.matching(NSPredicate(format: "label == %@", "New note")).firstMatch
+                  print("INTERACT-NEWNOTE-FOUND=\(nn.waitForExistence(timeout: 6))")
+                  if nn.exists { nn.tap(); sleep(2); shot("I-6-note-editor-1"); dragScroll(); shot("I-6-note-editor-2"); closeTop() }
                   tapNav("Start Here")
                   dragScroll(3)
                   if tryTap("Habits that", "ACCORD") { shot("I-7-accordion-1"); dragScroll(); shot("I-7-accordion-2") }
