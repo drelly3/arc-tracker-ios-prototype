@@ -1,5 +1,5 @@
 name: Unified candidate simulator check (autosave, tabs, coach states)
-# dynamic type prototype round 5 (def, mid, ax)
+# dynamic type prototype round 6 (def, xl, ax)
 on:
   push:
     branches: [release-ios-unified-candidate, ai-dynamic-type-proto]
@@ -26,7 +26,7 @@ jobs:
       matrix:
         variant: [stub]
         device: [promax, se]
-        size: [def, mid, ax]
+        size: [def, xl, ax]
     permissions:
       contents: write
     steps:
@@ -219,6 +219,9 @@ jobs:
                   shot("01-first-screen")
                   tapNav("Progress")
                   sleep(3)
+                  var ptries = 0
+                  while !app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "Worked out from your daily log")).firstMatch.exists && ptries < 3 { tapNav("Progress"); sleep(2); ptries += 1 }
+                  print("PROGRESS-SCREEN-CONFIRMED=\(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "Worked out from your daily log")).firstMatch.exists) TRIES=\(ptries)")
                   shot("02a-progress-top")
                   let line = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", "Add a habit in Setup")).firstMatch
                   let present = line.waitForExistence(timeout: 15)
@@ -432,7 +435,7 @@ jobs:
       - name: Set the largest accessibility text size (simulator setting)
         run: |
           set -e
-          case "${{ matrix.size }}" in def) CS=large;; mid) CS=accessibility-medium;; *) CS=accessibility-extra-extra-extra-large;; esac; xcrun simctl ui "$UDID" content_size $CS
+          case "${{ matrix.size }}" in def) CS=large;; xl) CS=extra-large;; *) CS=accessibility-extra-extra-extra-large;; esac; xcrun simctl ui "$UDID" content_size $CS
           echo "content size now: $(xcrun simctl ui "$UDID" content_size)"
           sleep 3
 
