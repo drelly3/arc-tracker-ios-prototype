@@ -264,6 +264,41 @@ jobs:
                   if tour.waitForExistence(timeout: 5) { tour.tap(); sleep(2); shot("T-tour-1") }
               }
 
+              func tryTap(_ sub: String, _ tag: String) -> Bool {
+                  let p = NSPredicate(format: "label CONTAINS[c] %@", sub)
+                  let el = app.buttons.matching(p).firstMatch
+                  let ok = el.waitForExistence(timeout: 6)
+                  print("INTERACT-\(tag)-FOUND=\(ok)")
+                  if ok { el.tap(); sleep(2) }
+                  return ok
+              }
+              func closeTop() {
+                  for l in ["Cancel", "Close", "Done", "Back", "Not now"] {
+                      let b = app.buttons.matching(NSPredicate(format: "label == %@", l)).firstMatch
+                      if b.exists { b.tap(); sleep(1); return }
+                  }
+              }
+              func testInteractive() throws {
+                  XCTAssertTrue(app.buttons["Progress"].waitForExistence(timeout: 40))
+                  sleep(2)
+                  app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+                  sleep(2)
+                  shot("I-0-today")
+                  if tryTap("Main Quest", "QUEST") { shot("I-1-quest-1"); dragScroll(); shot("I-1-quest-2"); closeTop() }
+                  tapNav("Archetypes")
+                  dragScroll(6); shot("I-2-arch-deep-1"); dragScroll(2); shot("I-2-arch-deep-2")
+                  tapNav("Setup")
+                  if tryTap("Reminders", "REMIND") { shot("I-3-remind-1"); dragScroll(); shot("I-3-remind-2"); closeTop() }
+                  tapNav("Setup")
+                  if tryTap("Need ideas", "IDEAS") { shot("I-4-ideas-1"); closeTop() }
+                  tapNav("Progress")
+                  dragScroll(6); shot("I-5-progress-deep-1"); dragScroll(3); shot("I-5-progress-deep-2")
+                  if tryTap("note", "NOTE") { shot("I-6-note-1"); closeTop() }
+                  tapNav("Start Here")
+                  dragScroll(3)
+                  if tryTap("Habits that", "ACCORD") { shot("I-7-accordion-1"); dragScroll(); shot("I-7-accordion-2") }
+              }
+
               func testEmptyHabitState() throws {
                   shot("00a-test-start")
                   usleep(700000)
