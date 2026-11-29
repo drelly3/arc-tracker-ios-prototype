@@ -1,0 +1,389 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "C097AC18-2204-4B62-AB2F-7B0BE88E5D3F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "06-setup-after-relaunch_0_CF5C1541-70FA-4B78-9E70-3EFEE16A38B7.png",
+        "timestamp" : 1795923883.072
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "ED323F59-53E2-40F9-9485-1605843E1EDA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "05-progress-after-habit_0_AD63628B-9AA8-4E53-B432-93C35270FBC0.png",
+        "timestamp" : 1795923851.68
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "2BEF70F8-64FB-4162-A226-A51526E92F83.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "04-after-direct-tab-tap_0_C595677D-EAFD-4043-82B7-DB290E80DCC8.png",
+        "timestamp" : 1795923847.261
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "B5066307-CE7A-48F4-BE90-385D1415F191.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "03-setup-typed-keyboard-open_0_1E7962A3-0F16-4ED7-8C20-3B7605F7A79E.png",
+        "timestamp" : 1795923844.165
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "6F995749-F5A7-43E8-9B88-43F17F54F792.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "02-progress-empty-habit_0_8D33BB99-D983-4779-B0AE-6517EDDFCB65.png",
+        "timestamp" : 1795923834.729
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "BA2BE463-0C23-4680-9CD3-4463CDCA52E3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "02a-progress-top_0_837E520F-7B2A-4C58-8AE6-D9EB8BF794F1.png",
+        "timestamp" : 1795923829.727
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "C3609F26-D18D-4F2B-AFB7-D588F7484FDF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "01b-after-skip_0_F4F19C38-8612-4364-B5B4-5CBDC6AB68E6.png",
+        "timestamp" : 1795923822.135
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "E5ACF666-5388-4942-8085-C1ABEFBC1632.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "01-first-screen_0_34004552-5DB8-46B0-9921-1DEB90E5EA89.png",
+        "timestamp" : 1795923818.639
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "7C2D0024-2C96-4D04-ACA3-4522FA84540A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "01x-welcome-true-after1s_0_977CF2ED-B54E-4616-9AAA-D27492ABFB51.png",
+        "timestamp" : 1795923817.386
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "A54785AD-A7AF-4A1B-8689-25B5F7D19D30.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "00c-nav-exists_0_F2AF05F0-CBA9-49A5-97B7-409BE32FD0A1.png",
+        "timestamp" : 1795923816.019
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "5473855B-7836-4B74-A4AB-68CE2C6706B8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "00b-after-0_0_CC334B63-7A59-43BE-B77A-741423217475.7s",
+        "timestamp" : 1795923785.608
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "21AB7003-7641-44F4-B7BB-FF0CF8C6B5D1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "00a-test-start_0_DE295E88-AD7C-44F7-81E9-B5DF39170A3E.png",
+        "timestamp" : 1795923784.764
+      }
+    ],
+    "testIdentifier" : "AppUITests/testEmptyHabitState()",
+    "testIdentifierURL" : "test://com.apple.xcode/App/AppUITests/AppUITests/testEmptyHabitState"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "35F03886-1D32-4B9A-B105-E0B4CFB6FECA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "I-7-accordion-2_0_3C75EA4D-9C9F-47A8-9EB8-78036D7CB60C.png",
+        "timestamp" : 1795924010.864
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "E768FBF4-0AAD-4A2C-AA1C-787EB1DCA8E4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "I-7-accordion-1_0_012B412E-EAF5-4F74-8367-04C6FA7C75ED.png",
+        "timestamp" : 1795924007.026
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "3D5DA531-B0FB-4A9A-ABF6-B44E1E2D8A38.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "I-6-note-editor-2_0_284B2AEF-351E-41E7-B58B-53AE9F4B6DA1.png",
+        "timestamp" : 1795923988.944
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "A9C05E81-79BA-4F4F-B9D2-53D7E96E8C9B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "I-6-note-editor-1_0_BA33EA4E-E551-48E9-970C-1EF68FF7B63C.png",
+        "timestamp" : 1795923986.56
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "22CD0570-8A6E-41AB-8246-83EF5F7B52A0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "I-5-progress-deep-2_0_7E7947C8-7C15-44BC-A92E-3F2BC42ACCDF.png",
+        "timestamp" : 1795923981.507
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "1F77D4B7-B135-465E-9AE2-46762495A4B3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "I-5-progress-deep-1_0_D6AE1C4F-9F13-4EBB-B42E-AA4047D58733.png",
+        "timestamp" : 1795923975.326
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "62D35369-A09F-476F-8F28-0AAA8D637D77.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "I-4-ideas-1_0_C290EC42-0F65-4B08-96DE-6B276E94B465.png",
+        "timestamp" : 1795923957.344
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "84A7ABAE-B186-4090-B3FA-434AC403DF7C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "I-3-remind-2_0_2934836B-0FFA-4416-81D1-9F1B463E2BBE.png",
+        "timestamp" : 1795923949.62
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "E2EB063F-5B8B-4364-94E3-A9889243CB02.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "I-3-remind-1_0_3A6241B2-FAAF-4B97-9802-3F62BFE9C2C3.png",
+        "timestamp" : 1795923947.589
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "7F3E0A41-56A1-474C-8F09-275DAED645ED.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "I-2-arch-deep-2_0_594D4F29-2BE4-477C-9F81-113A31BA9158.png",
+        "timestamp" : 1795923938.986
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "0D9BBF0B-4DE1-4E9A-B551-CD3C2EC8D8C7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "I-2-arch-deep-1_0_14A9BC03-D189-4ADE-BE13-CCC71D10288C.png",
+        "timestamp" : 1795923934.955
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "B644A0BA-3E55-4C92-9B72-EA17DC61876B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "I-1-quest-4_0_40F6AC62-361F-4A22-8B44-A4A9F6EDC034.png",
+        "timestamp" : 1795923917.536
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "08A278CA-C8CA-41C0-856C-5320959FF14A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "I-1-quest-3_0_A7D43D93-A074-4E07-B269-E2B73785E21F.png",
+        "timestamp" : 1795923914.543
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "5C32CCD6-0096-46A8-AA67-3CAB5BC55092.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "I-1-quest-2-keyboard-dismissed_0_8F83F08C-8F48-4988-8588-3F8E1C8389ED.png",
+        "timestamp" : 1795923911.254
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "3392CEA3-501B-4249-AACC-E606C40E315B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "I-1-quest-1_0_C13C6E82-FBEE-4BB2-B11A-FB04ACEA76B5.png",
+        "timestamp" : 1795923901.967
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "0BCEF807-D680-4409-A3F9-B4EE79B7478E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "I-0-today_0_259C3262-58FC-4265-BD3E-378D0625D97C.png",
+        "timestamp" : 1795923896.261
+      }
+    ],
+    "testIdentifier" : "AppUITests/testInteractive()",
+    "testIdentifierURL" : "test://com.apple.xcode/App/AppUITests/AppUITests/testInteractive"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "2112965D-4360-445E-ABD8-87689012EAB4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "T-tour-1_0_51645545-ADC7-45B0-830D-D98EC317D74D.png",
+        "timestamp" : 1795924096.986
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "3659BB89-559C-4752-A7A7-AA20BD30BDA5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "T-Setup-3_0_7AC4A768-CA71-45AC-859C-A4C34A71999F.png",
+        "timestamp" : 1795924077.116
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "D946E03F-5C04-4CE7-A1FC-1D985E7433C0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "T-Setup-2_0_132254A6-611A-4E5D-BC6F-207A28D8B561.png",
+        "timestamp" : 1795924071.882
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "3CA7B182-8B87-47BA-9A6D-A03C8032163B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "T-Setup-1_0_F51A7067-ABB6-4458-82E8-1FDE1DF43A46.png",
+        "timestamp" : 1795924067.418
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "34EB674C-96C4-47C2-A947-8F1853E3AF80.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "T-Setup-0_0_4616669E-A4E8-474B-918F-9DC08913A64B.png",
+        "timestamp" : 1795924063.773
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "C5A195D8-54B3-49C3-821B-192FCA7FE302.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "T-Start Here-3_0_720165FD-C70F-433E-9D8B-05B69305685B.png",
+        "timestamp" : 1795924058.703
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "2D675F82-DA63-4F31-BAE8-41F99CB47032.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "T-Start Here-2_0_97D40578-AEC2-4AF0-9C7F-75B4C5A7CA14.png",
+        "timestamp" : 1795924055.569
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "D2D4F440-6279-4A45-9021-3DF9E0555016.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "T-Start Here-1_0_301C46BA-6194-4676-BD0C-C2CAEA5F5A67.png",
+        "timestamp" : 1795924053.054
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "0F09CCE3-C0CA-4749-BDB6-541255A3B7E2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "T-Start Here-0_0_C6717A8A-748E-4DA6-8E0D-C8B4DFB48C19.png",
+        "timestamp" : 1795924050.38
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "6FA85B9A-5EDE-495D-BD79-C3B09A2FC1DC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "T-Archetypes-3_0_5BB6B5D5-5929-4D9A-8F8E-5E041D0E5B41.png",
+        "timestamp" : 1795924044.683
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "98C435C2-8D09-4FBA-818B-79A623B2609B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "T-Archetypes-2_0_B44CB235-DBCE-4897-8C6A-C068B015B335.png",
+        "timestamp" : 1795924041.369
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "B9444D42-AF10-4EDA-9286-9AE4F65DC736.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "T-Archetypes-1_0_1103A2D1-8DA8-4067-9875-704685B225B1.png",
+        "timestamp" : 1795924038.675
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "DF7EE624-7C2E-4829-BE18-26B30C64052A",
+        "deviceName" : "arctracker",
+        "exportedFileName" : "CCAD617C-555A-47F4-83B1-8FA98DAF2C26.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "T-Archetypes-0_0_FD33ABFF-7002-4029-A5F3-0C98DDB0E815.png",
+        "timestamp" : 1795924035.887
+      }
+    ],
+    "testIdentifier" : "AppUITests/testScreenTour()",
+    "testIdentifierURL" : "test://com.apple.xcode/App/AppUITests/AppUITests/testScreenTour"
+  }
+]
