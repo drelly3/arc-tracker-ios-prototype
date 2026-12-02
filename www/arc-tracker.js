@@ -195,6 +195,17 @@ const blankProfile = ()=>({name:'',archetypeKey:''});
 const blankHabits = ()=>({h1:{cue:'',habit:''},h2:{cue:'',habit:''},h3:{cue:'',habit:''},sc:{cue:'',habit:''}});
 // The iOS app has no access key and no account, so nothing is sent to a backup service; progress stays on the phone.
 function isLocalOnly(){ return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
+/* PROTOTYPE (isolated branch): follow the iOS text-size setting in the native app only.
+   WKWebView reports the system body font size for font:-apple-system-body; that size grows with Dynamic Type.
+   We read it and zoom the page by the same ratio (capped), so every screen scales together. Web version untouched. */
+(function(){ if(!isLocalOnly()) return;
+  var BASE = 17, CAP = 1.4, NAVCAP = 1.15;
+  function readScale(){ try{ var p=document.createElement('span'); p.style.cssText='font:-apple-system-body;position:absolute;visibility:hidden;left:-9999px;top:0'; p.textContent='A'; document.body.appendChild(p); var s=parseFloat(getComputedStyle(p).fontSize)/BASE; p.remove(); return (isFinite(s)&&s>0)?s:1; }catch(e){ return 1; } }
+  function apply(){ var s=Math.min(CAP, Math.max(1, readScale())); document.documentElement.style.zoom = s>1.02 ? String(s) : ''; window.__arcTextScale = s; var nv=document.querySelector('nav.tabs'); if(nv) nv.style.zoom = s>1.02 ? String(Math.min(s,NAVCAP)/s) : ''; var zs=document.getElementById('arcZoomFix'); if(!zs){ zs=document.createElement('style'); zs.id='arcZoomFix'; document.head.appendChild(zs); } zs.textContent = s>1.02 ? '.arc-root .emblem-name{zoom:'+(1/s).toFixed(3)+';} .arc-root .rank-card .rank-head>:first-child{zoom:'+(1/s).toFixed(3)+';flex:none;} .arc-root .rank-card .rank-head>:last-child{min-width:0;flex:1 1 0;overflow-wrap:anywhere;} .arc-root .trait-top span{padding-right:4px;white-space:nowrap;flex:none;} .arc-root .arc-intro{height:auto;bottom:0;}'+(s>1.3?' .arc-root .ne-bar{gap:4px;padding-left:10px;padding-right:10px;} .arc-root .ne-bar button{padding:6px 1px;font-size:14px;white-space:nowrap;flex:none;} .arc-root .ne-folder{flex:1 1 0;min-width:0;max-width:none;}':'')+((s>1.3&&window.innerWidth<=390)?' .arc-root .hab-opts{flex-wrap:wrap;} .arc-root .hab-opts .sched{flex:1 1 100%;}':'') : ''; }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) apply(); });
+  window.addEventListener('focus', apply);
+})();
 function licenceKey(){ if(isLocalOnly()) return ''; try{ return localStorage.getItem('arc_license')||''; }catch(e){ return ''; } }
 // The preview "Skip the key" button stores this shared public sample key so the app opens. It must never
 // reach the backup, photo or push services, so those use backendKey(), which is empty for the sample key.
@@ -1096,7 +1107,7 @@ function showTab(name){
 // OK saves and continues (only if the save worked); Cancel keeps them in Setup with their edits.
 // While the keyboard is open it covers the bottom tab bar. Lift the bar to sit just above the keyboard so tabs stay reachable.
 (function(){ const vv = window.visualViewport; if(!vv) return;
-  const lift = ()=>{ const n = document.querySelector('nav.tabs'); if(!n) return; const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); n.style.transform = kb>60 ? 'translateY('+(-kb)+'px)' : ''; };
+  const lift = ()=>{ const n = document.querySelector('nav.tabs'); if(!n) return; const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const ts = window.__arcTextScale||1, ez = ts>1.02 ? Math.min(ts,1.15) : 1; n.style.transform = kb>60 ? 'translateY('+(-kb/ez)+'px)' : ''; };
   vv.addEventListener('resize', lift); vv.addEventListener('scroll', lift); })();
 function leaveSetupOk(name){
   if(name==='setup') return true;
@@ -2887,16 +2898,24 @@ function tourGo(i, dir){
   tourEls.card.querySelector('.tour-next').focus({preventScroll:true});
 }
 // fits the spotlight to the feature and puts the card on whichever side has room
+let tourK = 1;
 function tourPlace(){
   if(!tourEls || tourAt < 0) return;
   const el = tourFind(tourSteps[tourAt]); if(!el) return;
   const r = el.getBoundingClientRect(), pad = 8, vh = window.innerHeight;
   // a tall feature shows its top part, so the card fits underneath
   const top = Math.max(6, r.top - pad), bottom = Math.min(vh - 6, r.bottom + pad, top + vh*0.45);
-  Object.assign(tourEls.spot.style, {left:(r.left-pad)+'px', top:top+'px', width:(r.width+pad*2)+'px', height:Math.max(24, bottom-top)+'px'});
-  const card = tourEls.card, ch = card.offsetHeight || 170;
+  const w = r.width + pad*2, h = Math.max(24, bottom-top);
+  // With the native text zoom the overlay's own px are scaled; measure the ratio and divide it out.
+  const sp = tourEls.spot, k0 = tourK || 1;
+  Object.assign(sp.style, {left:(r.left-pad)/k0+'px', top:top/k0+'px', width:w/k0+'px', height:h/k0+'px'});
+  const mw = sp.getBoundingClientRect().width;
+  if(mw > 0 && w > 0){ const k = k0 * (mw / w); if(Math.abs(k/k0 - 1) > 0.02){ tourK = k; Object.assign(sp.style, {left:(r.left-pad)/k+'px', top:top/k+'px', width:w/k+'px', height:h/k+'px'}); } }
+  const kk = tourK || 1;
+  const card = tourEls.card, ch = card.getBoundingClientRect().height || 170;
   const below = vh - bottom > ch + 24, above = top > ch + 24;
-  card.style.top = below ? (bottom + 12)+'px' : above ? (top - ch - 12)+'px' : Math.max(12, vh - ch - 90)+'px';
+  const ct = below ? (bottom + 12) : above ? (top - ch - 12) : Math.max(12, vh - ch - 90);
+  card.style.top = (ct / kk) + 'px';
 }
 function tourOfferHtml(){
   return '<div class="tour-offer"><div><b>New here?</b> Take a one-minute tour of everything Arc Tracker can do.</div>'+
