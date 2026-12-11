@@ -30,6 +30,49 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Apply verified Support and Privacy links for the internal test build
+        run: |
+          set -euo pipefail
+          git apply <<'ARC_LINKS_PATCH'
+          diff --git a/www/arc-tracker.css b/www/arc-tracker.css
+          index 30151aa..9d91da0 100644
+          --- a/www/arc-tracker.css
+          +++ b/www/arc-tracker.css
+          @@ -915,3 +915,7 @@ html.arc-intro-lock,html.arc-intro-lock body{overflow:hidden;}
+           .arc-root #r_time{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;}
+           /* Keep scrolled content from drawing under the iOS status bar (clock, battery) */
+           .arc-root::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:200;pointer-events:none;}
+          +
+          +/* Put the iPhone help links in Setup without hiding them in a disclosure. */
+          +.arc-root .setup-help { display:flex; flex-wrap:wrap; gap:0 20px; margin:4px 0 18px; }
+          +.arc-root .setup-help a { display:inline-flex; align-items:center; min-height:44px; }
+          diff --git a/www/arc-tracker.js b/www/arc-tracker.js
+          index b402f0e..8997eb5 100644
+          --- a/www/arc-tracker.js
+          +++ b/www/arc-tracker.js
+          @@ -2449,6 +2449,12 @@ document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState=
+           function renderSetup(){
+             const el=document.getElementById('tab-setup');
+             let html = '<h2 class="section-title">Setup</h2>';
+          +  if(isLocalOnly()){
+          +    html += '<nav class="setup-help" aria-label="Support and privacy">'+
+          +      '<a class="linkbtn" href="https://animemindset.com/support.html" target="_blank" rel="noopener noreferrer">Support</a>'+
+          +      '<a class="linkbtn" href="https://animemindset.com/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a>'+
+          +      '</nav>';
+          +  }
+           
+             html += '<div class="card"><label for="p_name">Your name</label><input type="text" id="p_name" value="'+escapeHtml(profile.name||'')+'" placeholder="Who\u2019s running this arc?"></div>';
+           
+          @@ -2484,6 +2490,7 @@ function renderSetup(){
+             html += '<p class="card-note" id="saveHint" style="margin-top:10px;">Your changes save automatically.</p>';
+             html += '<button class="btn" id="saveHabitsBtn" hidden aria-hidden="true" tabindex="-1">Save character & habits</button>';
+           
+          +
+             // everything past the habits folds away, so a new member sees a short page
+             const group = (key, icon, title, hint)=>'<details class="set-group" data-group="'+key+'"'+(setupOpen.has(key)?' open':'')+'><summary><span class="sg-icon">'+icon+'</span><span class="sg-title">'+title+'<small>'+hint+'</small></span></summary><div class="sg-body">';
+             html += group('reminders','🔔','Reminders','Daily nudge, your own reminders, calendar');
+          ARC_LINKS_PATCH
+
       - name: Install dependencies
         run: npm ci
 
@@ -112,8 +155,14 @@ jobs:
               <key>com.animemindset.arctracker</key><string>${PROFILE_NAME}</string>
             </dict>
             <key>uploadSymbols</key><true/>
+            <key>testFlightInternalTestingOnly</key><true/>
           </dict></plist>
           PLIST
+          XCODE_HELP=$(xcodebuild -help 2>&1 || true)
+          if ! grep -q 'testFlightInternalTestingOnly' <<< "$XCODE_HELP"; then
+            echo 'This Xcode does not support TestFlight Internal Only export.'
+            exit 1
+          fi
           xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/App.xcarchive" \
             -exportPath "$RUNNER_TEMP/export" \
