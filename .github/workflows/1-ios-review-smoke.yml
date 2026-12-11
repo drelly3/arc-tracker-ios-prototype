@@ -1,0 +1,295 @@
+name: Unsigned iPhone review smoke test
+on:
+  push:
+    branches: [review/ios-privacy-smoke-dec11-b]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: macos-26
+    timeout-minutes: 25
+    env:
+      PROJECT_DIR: ios/App/App.xcodeproj
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build an unsigned simulator copy with the tested link patch
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '2e44444011947cab10b71f48a20d5b0e7dfc0739'
+          git apply <<'PATCH'
+          diff --git a/www/arc-tracker.css b/www/arc-tracker.css
+          index 30151aa..9d91da0 100644
+          --- a/www/arc-tracker.css
+          +++ b/www/arc-tracker.css
+          @@ -915,3 +915,7 @@ html.arc-intro-lock,html.arc-intro-lock body{overflow:hidden;}
+           .arc-root #r_time{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;}
+           /* Keep scrolled content from drawing under the iOS status bar (clock, battery) */
+           .arc-root::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:200;pointer-events:none;}
+          +
+          +/* Put the iPhone help links in Setup without hiding them in a disclosure. */
+          +.arc-root .setup-help { display:flex; flex-wrap:wrap; gap:0 20px; margin:4px 0 18px; }
+          +.arc-root .setup-help a { display:inline-flex; align-items:center; min-height:44px; }
+          diff --git a/www/arc-tracker.js b/www/arc-tracker.js
+          index b402f0e..8997eb5 100644
+          --- a/www/arc-tracker.js
+          +++ b/www/arc-tracker.js
+          @@ -2449,6 +2449,12 @@ document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState=
+           function renderSetup(){
+             const el=document.getElementById('tab-setup');
+             let html = '<h2 class="section-title">Setup</h2>';
+          +  if(isLocalOnly()){
+          +    html += '<nav class="setup-help" aria-label="Support and privacy">'+
+          +      '<a class="linkbtn" href="https://animemindset.com/support.html" target="_blank" rel="noopener noreferrer">Support</a>'+
+          +      '<a class="linkbtn" href="https://animemindset.com/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a>'+
+          +      '</nav>';
+          +  }
+           
+             html += '<div class="card"><label for="p_name">Your name</label><input type="text" id="p_name" value="'+escapeHtml(profile.name||'')+'" placeholder="Who\u2019s running this arc?"></div>';
+           
+          @@ -2484,6 +2490,7 @@ function renderSetup(){
+             html += '<p class="card-note" id="saveHint" style="margin-top:10px;">Your changes save automatically.</p>';
+             html += '<button class="btn" id="saveHabitsBtn" hidden aria-hidden="true" tabindex="-1">Save character & habits</button>';
+           
+          +
+             // everything past the habits folds away, so a new member sees a short page
+             const group = (key, icon, title, hint)=>'<details class="set-group" data-group="'+key+'"'+(setupOpen.has(key)?' open':'')+'><summary><span class="sg-icon">'+icon+'</span><span class="sg-title">'+title+'<small>'+hint+'</small></span></summary><div class="sg-body">';
+             html += group('reminders','🔔','Reminders','Daily nudge, your own reminders, calendar');
+          PATCH
+          npm ci --no-audit --no-fund
+          npx cap add ios
+          npx cap sync ios
+          # Populate only this runner's throwaway copy so testing begins past onboarding.
+          F=ios/App/App/public/arc-tracker.js
+          test -f "$F"
+          cat > /tmp/review-seed.js <<'SEED'
+          try { if (!localStorage.getItem('arc_profile')) localStorage.setItem('arc_profile', JSON.stringify({name:'Alex',archetypeKey:'strategist'})); } catch (_) {}
+          SEED
+          cat /tmp/review-seed.js "$F" > /tmp/review-test-app.js
+          mv /tmp/review-test-app.js "$F"
+          bash native/inject-arc-insight.sh
+      - name: Add an isolated simulator test target
+        run: |
+          set -euo pipefail
+          mkdir -p ios/App/AppUITests
+          cat > ios/App/AppUITests/AppUITests.swift <<'SWIFT'
+          import XCTest
+
+          final class AppUITests: XCTestCase {
+              let app = XCUIApplication()
+
+              func capture(_ name: String) {
+                  let image = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+                  image.name = name
+                  image.lifetime = .keepAlways
+                  add(image)
+              }
+
+              func finishWelcome() {
+                  let setup = app.buttons["Setup"]
+                  XCTAssertTrue(setup.waitForExistence(timeout: 45))
+                  app.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.55)).tap()
+                  sleep(3)
+                  capture("00-after-welcome")
+              }
+
+              func testSetupLinksAndProgress() {
+                  continueAfterFailure = false
+                  app.launch()
+                  finishWelcome()
+                  let setup = app.buttons["Setup"]
+                  XCTAssertTrue(setup.waitForExistence(timeout: 30))
+                  setup.tap()
+                  sleep(2)
+                  capture("01-setup-privacy-support")
+                  let privacy = app.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@", "Privacy policy")).firstMatch
+                  let support = app.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@", "Support")).firstMatch
+                  XCTAssertTrue(privacy.waitForExistence(timeout: 15))
+                  XCTAssertTrue(support.waitForExistence(timeout: 10))
+                  XCTAssertTrue(privacy.isHittable && support.isHittable)
+                  let progress = app.buttons["Progress"]
+                  XCTAssertTrue(progress.isHittable)
+                  progress.tap()
+                  let streak = app.staticTexts.containing(NSPredicate(format: "label CONTAINS[c] %@", "Current streak")).firstMatch
+                  _ = streak.waitForExistence(timeout: 12)
+                  capture("02-current-streak")
+                  XCTAssertTrue(streak.exists)
+              }
+          }
+          SWIFT
+
+          cat > /tmp/inject.rb <<'RUBY'
+          require 'xcodeproj'
+          proj = Xcodeproj::Project.open('ios/App/App.xcodeproj')
+          app = proj.targets.find { |t| t.name == 'App' } or abort 'App target not found'
+          abort 'AppUITests already exists' if proj.targets.any? { |t| t.name == 'AppUITests' }
+          uitest = proj.new_target(:ui_test_bundle, 'AppUITests', :ios, '15.0', nil, :swift)
+          grp = proj.main_group.new_group('AppUITests', 'AppUITests')
+          ref = grp.new_file('AppUITests.swift')
+          uitest.source_build_phase.add_file_reference(ref)
+          uitest.add_dependency(app)
+          uitest.build_configurations.each do |c|
+            c.build_settings['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.animemindset.arctracker.uitests'
+            c.build_settings['PRODUCT_NAME'] = '$(TARGET_NAME)'
+            c.build_settings['TEST_TARGET_NAME'] = 'App'
+            c.build_settings['SWIFT_VERSION'] = '5.0'
+            c.build_settings['GENERATE_INFOPLIST_FILE'] = 'YES'
+            c.build_settings['CODE_SIGNING_ALLOWED'] = 'NO'
+            c.build_settings['CODE_SIGNING_REQUIRED'] = 'NO'
+            c.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+            c.build_settings['TARGETED_DEVICE_FAMILY'] = '1,2'
+          end
+          proj.save
+          puts "APP_UUID=#{app.uuid}"
+          puts "UITEST_UUID=#{uitest.uuid}"
+          RUBY
+
+          RUBY_BIN=$(head -1 "$(command -v pod)" | sed 's/^#!//')
+          "$RUBY_BIN" /tmp/inject.rb | tee /tmp/uuids.txt
+          APP_UUID=$(grep '^APP_UUID=' /tmp/uuids.txt | cut -d= -f2)
+          UITEST_UUID=$(grep '^UITEST_UUID=' /tmp/uuids.txt | cut -d= -f2)
+          [ -n "$APP_UUID" ] && [ -n "$UITEST_UUID" ] || { echo 'uuid capture failed'; exit 1; }
+
+          cat > /tmp/scheme.tpl <<'SCHEME'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <Scheme
+             LastUpgradeVersion = "2600"
+             version = "1.7">
+             <BuildAction
+                parallelizeBuildables = "YES"
+                buildImplicitDependencies = "YES"
+                buildArchitectures = "Automatic">
+                <BuildActionEntries>
+                   <BuildActionEntry
+                      buildForTesting = "YES"
+                      buildForRunning = "YES"
+                      buildForProfiling = "YES"
+                      buildForArchiving = "YES"
+                      buildForAnalyzing = "YES">
+                      <BuildableReference
+                         BuildableIdentifier = "primary"
+                         BlueprintIdentifier = "__APP_UUID__"
+                         BuildableName = "App.app"
+                         BlueprintName = "App"
+                         ReferencedContainer = "container:App.xcodeproj">
+                      </BuildableReference>
+                   </BuildActionEntry>
+                </BuildActionEntries>
+             </BuildAction>
+             <TestAction
+                buildConfiguration = "Debug"
+                selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+                selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+                shouldUseLaunchSchemeArgsEnv = "YES">
+                <Testables>
+                   <TestableReference
+                      skipped = "NO"
+                      parallelizable = "NO">
+                      <BuildableReference
+                         BuildableIdentifier = "primary"
+                         BlueprintIdentifier = "__UITEST_UUID__"
+                         BuildableName = "AppUITests.xctest"
+                         BlueprintName = "AppUITests"
+                         ReferencedContainer = "container:App.xcodeproj">
+                      </BuildableReference>
+                   </TestableReference>
+                </Testables>
+             </TestAction>
+             <LaunchAction
+                buildConfiguration = "Debug"
+                selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+                selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+                launchStyle = "0"
+                useCustomWorkingDirectory = "NO"
+                ignoresPersistentStateOnLaunch = "NO"
+                debugDocumentVersioning = "YES"
+                debugServiceExtension = "internal"
+                allowLocationSimulation = "YES">
+                <BuildableProductRunnable
+                   runnableDebuggingMode = "0">
+                   <BuildableReference
+                      BuildableIdentifier = "primary"
+                      BlueprintIdentifier = "__APP_UUID__"
+                      BuildableName = "App.app"
+                      BlueprintName = "App"
+                      ReferencedContainer = "container:App.xcodeproj">
+                   </BuildableReference>
+                </BuildableProductRunnable>
+             </LaunchAction>
+             <ProfileAction
+                buildConfiguration = "Release"
+                shouldUseLaunchSchemeArgsEnv = "YES"
+                savedToolIdentifier = ""
+                useCustomWorkingDirectory = "NO"
+                debugDocumentVersioning = "YES">
+                <BuildableProductRunnable
+                   runnableDebuggingMode = "0">
+                   <BuildableReference
+                      BuildableIdentifier = "primary"
+                      BlueprintIdentifier = "__APP_UUID__"
+                      BuildableName = "App.app"
+                      BlueprintName = "App"
+                      ReferencedContainer = "container:App.xcodeproj">
+                   </BuildableReference>
+                </BuildableProductRunnable>
+             </ProfileAction>
+             <AnalyzeAction
+                buildConfiguration = "Debug">
+             </AnalyzeAction>
+             <ArchiveAction
+                buildConfiguration = "Release"
+                revealArchiveInOrganizer = "YES">
+             </ArchiveAction>
+          </Scheme>
+          SCHEME
+
+          mkdir -p "$PROJECT_DIR/xcshareddata/xcschemes"
+          sed -e "s/__APP_UUID__/$APP_UUID/g" -e "s/__UITEST_UUID__/$UITEST_UUID/g" \
+            /tmp/scheme.tpl > "$PROJECT_DIR/xcshareddata/xcschemes/App.xcscheme"
+          echo 'shared scheme written:'
+          grep -c 'BuildableReference' "$PROJECT_DIR/xcshareddata/xcschemes/App.xcscheme"
+
+      - name: Boot an iPhone simulator
+        run: |
+          set -e
+          TYPE=$(xcrun simctl list devicetypes -j | python3 -c '
+          import json,sys,re
+          d=json.load(sys.stdin)
+          ids=[t["identifier"] for t in d["devicetypes"] if re.search(r"iPhone-1[6-9]-Pro-Max", t["identifier"])]
+          print(sorted(ids)[-1] if ids else "")')
+          echo "device type: $TYPE"
+          [ -n "$TYPE" ] || { echo 'no Pro Max device type'; exit 1; }
+          UDID=$(xcrun simctl create arctracker "$TYPE")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          sleep 5
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularMode active --cellularBars 4 --wifiBars 3 || true
+
+      - name: Run the unsigned simulator smoke test
+        run: |
+          set -o pipefail
+          xcodebuild test -project "$PROJECT_DIR" -scheme App \
+            -destination "platform=iOS Simulator,id=$UDID" \
+            -resultBundlePath /tmp/arc-review.xcresult CODE_SIGNING_ALLOWED=NO \
+            -parallel-testing-enabled NO 2>&1 | tee arc-review-test.log
+      - name: Export visual evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          if [ -d /tmp/arc-review.xcresult ]; then
+            xcrun xcresulttool export attachments --path /tmp/arc-review.xcresult --output-path evidence
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arc-review-simulator-evidence
+          path: |
+            evidence/
+            arc-review-test.log
+          retention-days: 7
