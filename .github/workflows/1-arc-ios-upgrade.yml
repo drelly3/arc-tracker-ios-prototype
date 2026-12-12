@@ -1,0 +1,472 @@
+name: Arc Tracker unsigned iPhone in-place upgrade
+on:
+  push:
+    branches: [review/ios-coach-upgrade-dec12]
+permissions:
+  contents: read
+jobs:
+  upgrade:
+    runs-on: macos-26
+    timeout-minutes: 32
+    env:
+      PROJECT_DIR: ios/App/App.xcodeproj
+      APP_ID: com.animemindset.arctracker
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build old candidate from its exact source
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin 2e44444011947cab10b71f48a20d5b0e7dfc0739
+          git reset --hard FETCH_HEAD
+          npm ci --no-audit --no-fund
+          npx cap add ios
+          npx cap sync ios
+          bash native/inject-arc-insight.sh
+          cat > ios/App/App/public/upgrade-fixture.js <<'FIXTURE'
+          (()=>{const stamp=new Date(), d=[stamp.getFullYear(),String(stamp.getMonth()+1).padStart(2,'0'),String(stamp.getDate()).padStart(2,'0')].join('-');
+          const seed={arc_profile:{name:'Alex Upgrade',archetypeKey:'strategist'},arc_habits:{h1:{habit:'Read one page'},h2:{habit:'Stretch'},h3:{habit:''},sc:{habit:''}},arc_log:[{date:d,h1:true,h2:false,h3:false,note:'Old daily note',proof:{h1:true},t:Date.now()}],arc_quests:[{id:'quest-1',title:'Write the story',habits:['h1'],milestones:[{id:'m1',text:'Outline scene',done:true},{id:'m2',text:'Draft page',done:false}]}],arc_notes:[{id:'note-1',folder:'',html:'<p>Keep this note</p>',t:Date.now()}],arc_weekly:[{date:d,id:'week-1',went:'Old weekly review'}],arc_reminder:{time:'08:15',enabled:false},arc_reminders:[{id:'rem-1',label:'Old reminder',time:'08:15',days:[1],on:false,t:Date.now()}]};
+          for(const [k,v] of Object.entries(seed))localStorage.setItem(k,JSON.stringify(v));
+          const r=indexedDB.open('arc-proof',1);r.onupgradeneeded=()=>r.result.createObjectStore('proofs');r.onsuccess=()=>{
+          const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.fillStyle='#239dda';x.fillRect(0,0,24,24);c.toBlob(async b=>{const bHash=await b.arrayBuffer();const tx=r.result.transaction('proofs','readwrite');const key=d+':h1';tx.objectStore('proofs').put({kind:'image',blob:b,thumb:b,addedAt:Date.now()},key);tx.oncomplete=()=>{localStorage.setItem('arc_upgrade_snapshot',JSON.stringify({rows:Object.fromEntries(Object.keys(seed).map(k=>[k,localStorage.getItem(k)])),key,proof:[...new Uint8Array(bHash)].join(',')}));};},'image/png');};})();
+          FIXTURE
+          sed -i '' '/<script src="\/api-shim.js"/i\
+          <script src="/upgrade-fixture.js"></script>\
+          ' ios/App/App/public/index.html
+          xcodebuild build -project "$PROJECT_DIR" -scheme App -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/ArcOld CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=2009
+      - name: Boot an iPhone simulator
+        run: |
+          set -e
+          TYPE=$(xcrun simctl list devicetypes -j | python3 -c '
+          import json,sys,re
+          d=json.load(sys.stdin)
+          ids=[t["identifier"] for t in d["devicetypes"] if re.search(r"iPhone-1[6-9]-Pro-Max", t["identifier"])]
+          print(sorted(ids)[-1] if ids else "")')
+          echo "device type: $TYPE"
+          [ -n "$TYPE" ] || { echo 'no Pro Max device type'; exit 1; }
+          UDID=$(xcrun simctl create arctracker "$TYPE")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          sleep 5
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularMode active --cellularBars 4 --wifiBars 3 || true
+
+      - name: Install and launch original app with disposable fixture
+        run: |
+          set -euo pipefail
+          xcrun simctl install "$UDID" /tmp/ArcOld/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$UDID" "$APP_ID"
+          sleep 20
+          mkdir -p evidence
+          xcrun simctl io "$UDID" screenshot evidence/00-old-install.png
+          xcrun simctl terminate "$UDID" "$APP_ID"
+          xcrun simctl get_app_container "$UDID" "$APP_ID" data | tee /tmp/arc-old-container.txt
+      - name: Apply the redesign for the unsigned update
+        run: |
+          set -euo pipefail
+          git apply <<'ARC_DIFF'
+          diff --git a/www/arc-tracker.css b/www/arc-tracker.css
+          index 30151aa..7b414de 100644
+          --- a/www/arc-tracker.css
+          +++ b/www/arc-tracker.css
+          @@ -915,3 +915,27 @@ html.arc-intro-lock,html.arc-intro-lock body{overflow:hidden;}
+           .arc-root #r_time{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;}
+           /* Keep scrolled content from drawing under the iOS status bar (clock, battery) */
+           .arc-root::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:200;pointer-events:none;}
+          +/* iPhone coach-first onboarding preview. */
+          +.arc-root .native-guide { text-align:left; width:min(100%,480px); }
+          +.arc-root .native-guide h1 { font-size:1.45rem; line-height:1.2; margin:.8rem 0 .45rem; color:var(--text); }
+          +.arc-root .native-guide p { color:var(--text-dim); font-size:.95rem; line-height:1.5; }
+          +.arc-root .ng-steps { display:flex; gap:6px; }
+          +.arc-root .ng-steps i { width:22px; height:4px; border-radius:5px; background:var(--border); }
+          +.arc-root .ng-steps i.on { background:var(--accent); }
+          +.arc-root .native-guide .btn { display:block; width:100%; margin:.65rem 0; min-height:44px; }
+          +.arc-root .ng-portraits, .arc-root .ng-stack { display:grid; gap:10px; margin:14px 0; }
+          +.arc-root .ng-portraits { grid-template-columns:repeat(2,minmax(0,1fr)); }
+          +.arc-root .ng-portraits button, .arc-root .ng-stack button, .arc-root .ng-chip { color:var(--text); border:1px solid var(--border); background:var(--surface); border-radius:12px; padding:10px; font:inherit; min-height:44px; text-align:left; }
+          +.arc-root .ng-portraits button { display:grid; justify-items:center; gap:4px; }
+          +.arc-root .ng-portraits img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:9px; }
+          +.arc-root .ng-stack button[data-arch] { display:flex; align-items:center; gap:8px; }
+          +.arc-root .native-guide [aria-pressed=true] { border-color:var(--accent); }
+          +.arc-root .ng-chips,.arc-root .ng-links{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:12px 0; }
+          +.arc-root .ng-links a,.arc-root .ng-links button { display:inline-flex; min-height:44px; align-items:center; }
+          +.arc-root .ng-chip i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+          +.arc-root .ng-selected { padding-left:1.2rem; }
+          +.arc-root .ng-selected button { color:var(--accent); border:0; background:none; min-height:36px; }
+          +.arc-root .ng-reveal { width:min(168px,55%); aspect-ratio:1; object-fit:cover; border-radius:18px; }
+          +.arc-root .ng-chat-top { display:flex; gap:14px; align-items:center; }
+          +.arc-root .ng-chat-top img { width:48px; height:48px; object-fit:cover; border-radius:50%; }
+          +.arc-root #nativeHabitsMount { margin-top:1rem; }
+          diff --git a/www/arc-tracker.js b/www/arc-tracker.js
+          index b402f0e..d29527c 100644
+          --- a/www/arc-tracker.js
+          +++ b/www/arc-tracker.js
+          @@ -1095,13 +1095,15 @@ function maybeShowWeekReview(force){
+           
+           /* ---------------- Tabs ---------------- */
+           function showTab(name){
+          +  const home=name==='today'||name==='progress';
+          +  const focusToday=name==='today';
+             document.querySelectorAll('nav.tabs button').forEach(b=>{
+          -    const on = b.dataset.tab===name;
+          +    const on = b.dataset.tab===(home?'progress':name);
+               b.classList.toggle('active', on);
+               if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+             });
+          -  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.id==='tab-'+name));
+          -  window.scrollTo(0,0);
+          +  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.id==='tab-'+(home?'progress':name)||(home&&t.id==='tab-today')));
+          +  if(focusToday) document.getElementById('tab-today')?.scrollIntoView(); else window.scrollTo(0,0);
+           }
+           // Typed habit changes only stick after Save. When the user taps to another tab with unsaved edits,
+           // OK saves and continues (only if the save worked); Cancel keeps them in Setup with their edits.
+          @@ -2280,7 +2282,7 @@ function renderProgress(){
+             html += '</div>';
+           
+             html += weekReviewCardHtml();
+          -  html += coachCardHtml();
+          +
+             html += profileHtml();
+             html += yearCardHtml();
+           
+          @@ -2302,15 +2304,18 @@ function renderProgress(){
+             html += '<div class="card"><div style="font-size:13px;color:var(--text-dim);margin-bottom:6px;">Last 30 days \u2014 brighter means more of what was due got done</div>';
+             html += '<div class="heatgrid">'+heatCells(30)+'</div></div>';
+           
+          -  html += '<div id="arcGallery"></div>';
+          +  html += '<div id="nativeHabitsMount"></div><div id="arcGallery"></div>';
+             html += weeklyReviewBlock();
+             html += completedQuestsHtml();
+             html += notesHtml();
+           
+          +  const today=document.getElementById('tab-today');
+          +  if(el.contains(today)) el.before(today);
+             el.innerHTML = html;
+          +  el.querySelector('#nativeHabitsMount').append(today);
+             wireWeeklyReview();
+             wireWeekReviewCard(el);
+          -  wireCoach(el);
+          +  renderNativeChat();
+             wireYearCard(el);
+             wireNotes(el);
+             el.querySelectorAll('[data-quest-replay]').forEach(b=>b.addEventListener('click',()=>{ const q=quests.find(x=>x.id===b.dataset.questReplay); if(q) queueCelebration(done=>showQuestComplete(q, done)); }));
+          @@ -2449,6 +2454,8 @@ document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState=
+           function renderSetup(){
+             const el=document.getElementById('tab-setup');
+             let html = '<h2 class="section-title">Setup</h2>';
+          +  html += '<nav class="ng-links" aria-label="Support and privacy"><a class="linkbtn" href="https://animemindset.com/support.html" target="_blank" rel="noopener noreferrer">Support</a><a class="linkbtn" href="https://animemindset.com/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a></nav>';
+          +  html += '<div class="ng-links"><button type="button" class="linkbtn" data-goto="archetypes">Archetypes</button><button type="button" class="linkbtn" data-goto="guide">Start Here</button><label for="ng-change">Coach portrait</label><select id="ng-change"><option value="">Choose</option>'+['female','male'].map(k=>'<option value="'+k+'"'+(load(PORTRAIT,'')===k?' selected':'')+'>'+(k==='female'?'Female':'Male')+'</option>').join('')+'</select></div>';
+           
+             html += '<div class="card"><label for="p_name">Your name</label><input type="text" id="p_name" value="'+escapeHtml(profile.name||'')+'" placeholder="Who\u2019s running this arc?"></div>';
+           
+          @@ -2528,6 +2535,7 @@ function renderSetup(){
+             html += '</div></details>';
+           
+             el.innerHTML = html;
+          +  el.querySelector('#ng-change').addEventListener('change',e=>{persist(PORTRAIT,e.target.value);renderNativeChat();});
+             el.querySelectorAll('[data-group]').forEach(d=>d.addEventListener('toggle',()=>{ d.open ? setupOpen.add(d.dataset.group) : setupOpen.delete(d.dataset.group); }));
+           
+             // how often a habit runs: every day, a number of times a week, set days, or bonus
+          @@ -3452,7 +3460,59 @@ function showFirstRun(done){
+           // Screen app, which keeps its own storage apart from Safari) waits for their backup before being
+           // asked who they are, so someone who already chose gets "Welcome back" and nothing else.
+           const OPENING_WAIT_MS = 4000;
+          +const NATIVE_GUIDE_DONE='arc_native_guide_v1', PORTRAIT='arc_coach_portrait_v1';
+          +const nativeArcKey = k => ({relentless:'demon-grind', commander:'social-commander', freespirit:'free-spirit'})[k] || k;
+          +function quizNative(answers){
+          + const tally={};for(const a of answers)tally[a]=(tally[a]||0)+1;
+          + return nativeArcKey(answers.reduce((best,a)=>tally[a]>=tally[best]?a:best,answers.at(-1)||'relentless'));
+          +}
+          +function hasPriorNativeArc(){return !!(profile.name||profile.archetypeKey||log.length||weekly.length||notes.length||quests.length||[habits.h1,habits.h2,habits.h3,habits.sc,...(habits.more||[])].some(h=>h?.habit));}
+          +function guidedNativeOpening(done){
+          + if(load(NATIVE_GUIDE_DONE,false)||hasPriorNativeArc()){showTab('progress');done();return;}
+          + let step=0,portrait='',answers=[],picked='',selected=[],tag='gym',draft='';
+          + const el=openIntro('', 'picker',true); el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','ng-title');
+          + const A=APP_GUIDE_DATA;
+          + const chip=(name,t,on)=>'<button type="button" class="ng-chip" aria-pressed="'+on+'" data-h="'+escapeHtml(name)+'"><i style="background:'+A.tags[t].color+'"></i>'+escapeHtml(name)+'</button>';
+          + const btn=(id,text,disabled=false)=>'<button type="button" class="btn" id="'+id+'"'+(disabled?' disabled':'')+'>'+text+'</button>';
+          + function draw(focus=true){
+          +  let title,body='';
+          +  if(step===0){title='Pick your coach';body='<p>Choose the coach you want to see. You can switch later in Setup.</p><div class="ng-portraits">'+['female','male'].map(k=>'<button type="button" data-portrait="'+k+'" aria-pressed="'+(portrait===k)+'"><img src="/assets/guide-'+k+'.png" alt=""><b>Coach</b><small>'+(k==='female'?'Female':'Male')+'</small></button>').join('')+'</div>'+btn('ng-next','Continue',!portrait);}
+          +  if(step===1){title='Quick quiz';const q=A.quiz[answers.length];body='<p>Question '+(answers.length+1)+' of '+A.quiz.length+'. Take the quiz to find your archetype, or choose your own.</p><h2 class="ng-question">'+escapeHtml(q.q)+'</h2><div class="ng-stack">'+q.answers.map((a,i)=>'<button type="button" data-answer="'+i+'">'+escapeHtml(a.t)+'</button>').join('')+'</div>'+btn('ng-skip','Skip for now');}
+          +  if(step===2){title='Choose your archetype';const match=answers.length===A.quiz.length?quizNative(answers):'';body=(match?'<p>The quiz matched you with <b>'+escapeHtml(getArchetype(match).title)+'</b>. Keep it or choose another.</p>':'<p>Pick the one that sounds most like you. You can change it later.</p>')+'<div class="ng-stack">'+ARCHETYPES.filter(a=>a.ranks).map(a=>'<button type="button" data-arch="'+a.key+'" aria-pressed="'+(picked===a.key)+'">'+iconSVG(a,38)+' <b>'+escapeHtml(a.title)+'</b>'+(a.key===match?' <small>Quiz match</small>':'')+'</button>').join('')+'</div>'+btn('ng-next','Continue',!picked)+(!match?btn('ng-retry','Take the quiz'):'');}
+          +  if(step===3){title='Choose your habits';body='<p>Pick up to three daily habits. Your first is your non-negotiable.</p><div class="ng-chips">'+A.presets.map(h=>chip(h.name,h.tag,selected.some(x=>x.name===h.name))).join('')+'</div>'+(selected.length?'<ol class="ng-selected">'+selected.map((h,i)=>'<li>'+escapeHtml(h.name)+' <button type="button" data-drop="'+i+'" aria-label="Remove '+escapeHtml(h.name)+'">Remove</button></li>').join('')+'</ol>':'')+'<label for="ng-custom">Add your own habit</label><input id="ng-custom" type="text" maxlength="30" value="'+escapeHtml(draft)+'"><div class="ng-chips">'+Object.entries(A.tags).map(([k,t])=>'<button type="button" class="ng-chip" data-tag="'+k+'" aria-pressed="'+(tag===k)+'"><i style="background:'+t.color+'"></i>'+t.label+'</button>').join('')+'</div>'+btn('ng-custom-add','Add habit',selected.length===3)+btn('ng-next','Start my arc ('+selected.length+'/3)',!selected.length);}
+          +  if(step===4){title='Meet your coach';const c=A.coaches[portrait];body='<p>Your archetype: <b>'+escapeHtml(getArchetype(picked).title)+'</b></p><img class="ng-reveal" src="/assets/guide-'+portrait+'.png" alt=""><h2>'+escapeHtml(c.tagline)+'</h2><p>'+escapeHtml(c.intro)+'</p><p>'+escapeHtml(c.why)+'</p>'+btn('ng-finish','Meet your coach');}
+          +  el.innerHTML='<div class="pick-wrap native-guide"><div class="ng-steps" aria-label="Step '+(step+1)+' of 5">'+Array.from({length:5},(_,i)=>'<i class="'+(step>=i?'on':'')+'"></i>').join('')+'</div><h1 id="ng-title" tabindex="-1">'+title+'</h1>'+body+'</div>';
+          +  if(focus){el.scrollTop=0;el.querySelector('h1').focus({preventScroll:true});}
+          + }
+          + el.addEventListener('input',e=>{if(e.target.id==='ng-custom')draft=e.target.value;});
+          + el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+          +  if(b.dataset.portrait){portrait=b.dataset.portrait;draw(false);el.querySelector('[data-portrait="'+portrait+'"]').focus();return;}
+          +  if(b.dataset.answer!==undefined){answers.push(A.quiz[answers.length].answers[+b.dataset.answer].a);if(answers.length===A.quiz.length){picked=quizNative(answers);step=2;}draw();return;}
+          +  if(b.id==='ng-skip'){answers=[];step=2;draw();return;}
+          +  if(b.id==='ng-retry'){answers=[];step=1;draw();return;}
+          +  if(b.dataset.arch){picked=b.dataset.arch;draw(false);el.querySelector('[data-arch="'+picked+'"]').focus();return;}
+          +  if(b.dataset.h){const h=A.presets.find(x=>x.name===b.dataset.h);const at=selected.findIndex(x=>x.name.toLowerCase()===h.name.toLowerCase());if(at>=0)selected.splice(at,1);else if(selected.length<3)selected.push(h);draw(false);return;}
+          +  if(b.dataset.drop!==undefined){selected.splice(+b.dataset.drop,1);draw(false);return;}
+          +  if(b.dataset.tag){tag=b.dataset.tag;draw(false);return;}
+          +  if(b.id==='ng-custom-add'){const name=draft.trim();if(name&&selected.length<3&&!selected.some(x=>x.name.toLowerCase()===name.toLowerCase())){selected.push({name,tag});draft='';draw(false);}return;}
+          +  if(b.id==='ng-next'){step++;draw();return;}
+          +  if(b.id==='ng-finish'){
+          +   if(!hasPriorNativeArc()){
+          +    profile.archetypeKey=picked;persist(LS.profile,profile);
+          +    selected.forEach((x,i)=>{const k='h'+(i+1);habits[k]={...habits[k],habit:x.name,guideTag:x.tag};});persist(LS.habits,habits);
+          +   }
+          +   persist(PORTRAIT,portrait);persist(NATIVE_GUIDE_DONE,true);closeIntro(el,()=>{renderAll();showTab('progress');done();});
+          +  }
+          + });draw();return el;
+          +}
+          +function renderNativeChat(){
+          + const el=document.getElementById('tab-chat');if(!el)return;
+          + const portrait=load(PORTRAIT,'');const img=/^(male|female)$/.test(portrait)?'<img src="/assets/guide-'+portrait+'.png" alt="">':'';
+          + el.innerHTML='<div class="card ng-chat-top">'+img+'<div><h2 class="section-title">Coach</h2><p class="card-note">Check in on your habits and goals.</p></div></div><p class="section-sub">Conversation replies are not enabled in this preview.</p>'+coachCardHtml();wireCoach(el);
+          +}
+          +
+           function showOpening(done, firstSync){
+          +  if(isLocalOnly()) return guidedNativeOpening(done);
+             if(getArchetype(profile.archetypeKey)) return showWelcomeBack(done);
+             if(!licenceKey()) return showFirstRun(done);
+             const el = openIntro('<div class="intro-box"><div class="intro-kicker">Arc Tracker</div>'+
+          @@ -3668,7 +3728,7 @@ function renderAll(){
+           }
+           renderAll();
+           // someone who hasn't picked an archetype yet lands on the setup guide first
+          -if(!getArchetype(profile.archetypeKey)) showTab('guide');
+          +if(isLocalOnly()) showTab('progress'); else if(!getArchetype(profile.archetypeKey)) showTab('guide');
+           // the opening screen, unless a notification was tapped to get here (that has its own screen)
+           const OPENED_BY = location.hash;
+           // the backup starts first, so the opening screen can wait for it when this phone has no arc yet
+          @@ -3688,7 +3748,7 @@ if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('messa
+           });
+           document.addEventListener('click', (e)=>{ if(e.target.closest && e.target.closest('#dailyQuoteBtn')) showQuoteReveal(); });
+           // load today's proof, then draw again so habits with proof show as done
+          -openProofDb().then(db=>{ proofDb=db; return loadDayProof(); }).then(()=>{ renderToday(); pruneProof(); }).catch(()=>{}).then(()=>{
+          +openProofDb().then(db=>{ proofDb=db; return loadDayProof(); }).then(()=>{ renderToday(); renderGallery(); pruneProof(); }).catch(()=>{}).then(()=>{
+             if(OPENED_BY==='#review') history.replaceState(null, '', location.pathname + location.search);
+             maybeShowMonthRecap(); maybeShowWeekReview(OPENED_BY==='#review'); checkRankChange(); syncPhotos();
+           });
+          diff --git a/www/index.html b/www/index.html
+          index 074ac2f..3f6bc8f 100644
+          --- a/www/index.html
+          +++ b/www/index.html
+          @@ -68,20 +68,20 @@
+                 <section class="tab" id="tab-archetypes"></section>
+                 <section class="tab" id="tab-setup"></section>
+                 <section class="tab" id="tab-guide"></section>
+          +      <section class="tab" id="tab-chat"></section>
+               </div>
+           
+               <nav class="tabs" aria-label="Arc Tracker">
+          -      <button type="button" data-tab="today" class="active" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><span>Today</span></button>
+                 <button type="button" data-tab="progress"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg><span>Progress</span></button>
+          -      <button type="button" data-tab="archetypes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg><span>Archetypes</span></button>
+          +<button type="button" data-tab="chat"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Chat</span></button>
+                 <button type="button" data-tab="setup"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Setup</span></button>
+          -      <button type="button" data-tab="guide"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9.5"/></svg><span>Start Here</span></button>
+               </nav>
+               <noscript><p>Arc Tracker needs JavaScript turned on.</p></noscript>
+             </div>
+             <div id="modalRoot"></div>
+           </div>
+           <script src="/api-shim.js"></script>
+          +<script src="/onboarding-data.js" defer></script>
+           <script src="/arc-gate.js" defer></script>
+           </main>
+           
+          ARC_DIFF
+          cat > www/onboarding-data.js <<'ARC_DATA'
+          const APP_GUIDE_DATA = {"quiz":[{"q":"You just crushed a goal you'd been chasing for months. What's your first instinct?","answers":[{"t":"Lock onto the next level. I'm already chasing who I could become.","a":"prodigy"},{"t":"Reverse-engineer what worked so I can repeat it on purpose.","a":"strategist"},{"t":"Barely break stride. The next rep is already waiting.","a":"relentless"},{"t":"Bring my people in. A win feels hollow if I celebrate it alone.","a":"beacon"},{"t":"Actually celebrate. Soak it up before chasing the next thing.","a":"freespirit"},{"t":"Sit with how far I've come from where I started.","a":"underdog"}]},{"q":"Someone tells you you're not built for what you're chasing. What happens inside you?","answers":[{"t":"Nothing. Their opinion doesn't reach the room where I work.","a":"strategist"},{"t":"Good. Counting me out is the exact story I love to flip.","a":"underdog"},{"t":"I've been written off before. I already know how this arc ends.","a":"reborn"},{"t":"I say nothing and let the work bury the doubt.","a":"relentless"},{"t":"I laugh it off. I'm not handing them that much power.","a":"freespirit"}]},{"q":"A free night, nobody watching, nothing due. What are you doing?","answers":[{"t":"Deep in something personal, quietly, with no audience.","a":"strategist"},{"t":"Thinking three moves ahead, mapping the angle.","a":"strategist"},{"t":"Building or sketching something that doesn't exist yet.","a":"believer"},{"t":"Training. A quiet night is just uninterrupted reps.","a":"relentless"},{"t":"Pouring into the person or the craft I'm devoted to.","a":"beacon"}]},{"q":"What actually recharges you?","answers":[{"t":"Fun with no agenda. Laughing until the weight lifts.","a":"freespirit"},{"t":"Solitude. Quiet is where I get myself back.","a":"strategist"},{"t":"Time with my people, making sure they're good.","a":"beacon"},{"t":"Reconnecting with why any of this matters to me.","a":"believer"},{"t":"Being close to who and what I love.","a":"beacon"}]},{"q":"Which line hits closest to a core truth about you?","answers":[{"t":"Keep the faith, keep showing up, and it works out.","a":"believer"},{"t":"Effort without a plan is just busy exhaustion.","a":"strategist"},{"t":"Staying the same feels worse to me than failing.","a":"prodigy"},{"t":"I go all in on what and who I love, every time.","a":"beacon"},{"t":"If I'm winning, the people around me should be too.","a":"beacon"},{"t":"The day I lose the joy is the day I've actually lost.","a":"freespirit"}]},{"q":"Your group is stuck with no direction. What do you naturally do?","answers":[{"t":"Step up, call the play, and get everyone moving.","a":"commander"},{"t":"Quietly find the smartest angle, then point everyone to it.","a":"strategist"},{"t":"Paint the picture of what we could build together.","a":"believer"},{"t":"Remind everyone why it matters and keep morale up.","a":"believer"},{"t":"Break the tension so people can actually think.","a":"freespirit"},{"t":"Just start grinding and let the example pull them.","a":"relentless"}]},{"q":"When motivation runs dry, what keeps you moving?","answers":[{"t":"Discipline. My feelings don't get a vote.","a":"relentless"},{"t":"The people depending on me. I won't let them down.","a":"beacon"},{"t":"How far I've come. Quitting would betray that climb.","a":"reborn"},{"t":"The vision. I can see it too clearly to stop.","a":"believer"},{"t":"Faith that it pays off if I keep showing up.","a":"believer"},{"t":"Wanting it more than the version of me that wants to quit.","a":"prodigy"}]},{"q":"How do you want people to feel around you?","answers":[{"t":"Barely noticed, but quietly respected for the work.","a":"strategist"},{"t":"Like they're in capable hands and someone's steering.","a":"commander"},{"t":"Safer and stronger, like someone's truly in their corner.","a":"beacon"},{"t":"Like proof that someone ordinary can actually pull it off.","a":"underdog"},{"t":"Deeply seen, like they matter because they matter to me.","a":"beacon"},{"t":"Like living proof that a person can completely change.","a":"reborn"}]},{"q":"Someone close to you wins big. What's your honest first reaction?","answers":[{"t":"Pure pride. Their win feels like a shared one.","a":"beacon"},{"t":"Inspired, and a little fired up to raise my own game.","a":"prodigy"},{"t":"Hype them loudly. I love rallying people around a win.","a":"commander"},{"t":"Proof it's possible for people like us. It fuels me.","a":"underdog"},{"t":"Throw the celebration. Joy is better shared.","a":"freespirit"},{"t":"I'm in their corner harder than anyone.","a":"beacon"}]},{"q":"If you could build one thing and know it would matter, it would be...","answers":[{"t":"Something brand new the world hasn't seen yet.","a":"believer"},{"t":"A system that runs for decades after me.","a":"strategist"},{"t":"Something that gives people hope to keep going.","a":"believer"},{"t":"A team or movement that outlives my involvement.","a":"commander"},{"t":"A second-chance path for people rewriting their story.","a":"reborn"},{"t":"A place where people are cared for and grow.","a":"beacon"}]},{"q":"Be honest about the hardest inner battle you're fighting right now.","answers":[{"t":"Letting people in instead of carrying it all alone.","a":"strategist"},{"t":"Actually committing instead of planning forever.","a":"strategist"},{"t":"Forgiving the person I used to be.","a":"reborn"},{"t":"Pouring into myself, not just everyone else.","a":"beacon"},{"t":"Shipping the vision instead of only dreaming it.","a":"believer"},{"t":"Keeping faith when the proof is slow to show up.","a":"believer"}]},{"q":"Last one. Which weakness do you catch yourself fighting most?","answers":[{"t":"Burnout. I don't know how to stop, even when I should.","a":"relentless"},{"t":"Never enough. No win ever feels like it counts.","a":"prodigy"},{"t":"Ego. I start needing the spotlight more than the result.","a":"commander"},{"t":"Playing small so I never have to risk standing out.","a":"underdog"},{"t":"Losing myself completely in what I love.","a":"beacon"},{"t":"Dodging the hard stuff with a joke.","a":"freespirit"}]}],"presets":[{"name":"Work out","tag":"gym"},{"name":"10k steps","tag":"gym"},{"name":"Stretch 10 min","tag":"gym"},{"name":"Practice 30 min","tag":"train"},{"name":"Drill fundamentals","tag":"train"},{"name":"Read 20 pages","tag":"study"},{"name":"Review notes","tag":"study"},{"name":"Flashcards","tag":"study"}],"tags":{"gym":{"label":"Gym","color":"#ff5d5d"},"train":{"label":"Train","color":"#4da3ff"},"study":{"label":"Study","color":"#3ddc97"}},"coaches":{"male":{"tagline":"The rival who never lets you quit","why":"You push hardest when something pushes back. Your coach is that wall - he keeps your fire aimed at one target.","intro":"So you're the one who wants to get stronger. Good. I don't do easy, and neither do you. Show up tomorrow and we'll see what you're made of."},"female":{"tagline":"The strategist ten steps ahead","why":"You improve fastest when the plan is smart, not loud. Your coach reads your patterns and keeps you efficient.","intro":"I ran the numbers on you. High ceiling, inconsistent inputs. That's fixable. Follow the plan and your curve gets steep, fast."}}};
+          ARC_DATA
+          WEB_BASE=https://raw.githubusercontent.com/drelly3/character-coach-prototype/d406c5c0699f4a1b5e99403ed4738e27fae62fbf/www/assets
+          curl -fLSs "$WEB_BASE/3-coach-female.png" -o www/assets/guide-female.png
+          curl -fLSs "$WEB_BASE/coach-male.png" -o www/assets/guide-male.png
+          printf '%s\n' '7c0f97e00d37d804ee49be0d93c1e1d2eb74c81e67626acce6e2163d875a4340  www/assets/guide-female.png' 'ada6feeeaa67fad2af5843634ba182cf46182c371fab170a6be48d3b73fda4dd  www/assets/guide-male.png' | shasum -a 256 -c
+          npx cap sync ios
+          test ! -e ios/App/App/public/upgrade-fixture.js
+          cat > ios/App/App/public/upgrade-verify.js <<'VERIFY'
+          (()=>{function mark(s){const b=document.createElement('div');b.id='upgrade-verification';b.setAttribute('role','status');b.style.cssText='position:fixed;top:85px;left:12px;padding:8px;background:#121826;color:#fff;z-index:9999';b.textContent=s;document.body.appendChild(b);}
+          window.addEventListener('load',()=>setTimeout(()=>{const prev=JSON.parse(localStorage.getItem('arc_upgrade_snapshot')||'null');if(!prev){mark('Upgrade fixture missing');return;}const ok=Object.entries(prev.rows).every(([k,v])=>localStorage.getItem(k)===v);if(!ok){mark('Upgrade storage mismatch');return;}
+          const r=indexedDB.open('arc-proof',1);r.onerror=()=>mark('Upgrade proof missing');r.onsuccess=()=>{try{const q=r.result.transaction('proofs').objectStore('proofs').get(prev.key);q.onsuccess=async()=>{try{const sum=await q.result.blob.arrayBuffer();mark([...new Uint8Array(sum)].join(',')===prev.proof?'Upgrade data and proof verified':'Upgrade proof mismatch');}catch(e){mark('Upgrade proof not readable');}};}catch(e){mark('Upgrade proof missing');}};},1500));})();
+          VERIFY
+          sed -i '' '/<script src="\/api-shim.js"/i\
+          <script src="/upgrade-verify.js"></script>\
+          ' ios/App/App/public/index.html
+          xcodebuild build -project "$PROJECT_DIR" -scheme App -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/ArcUpdate CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=20010
+          xcrun simctl install "$UDID" /tmp/ArcUpdate/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl get_app_container "$UDID" "$APP_ID" data | cmp - /tmp/arc-old-container.txt
+      - name: Assert preserved records in the updated device container
+        run: |
+          set -euo pipefail
+          mkdir -p ios/App/AppUITests
+          cat > ios/App/AppUITests/AppUITests.swift <<'SWIFT'
+          import XCTest
+          final class AppUITests: XCTestCase {
+              func testUpgrade() {
+                  continueAfterFailure = false
+                  let app = XCUIApplication(bundleIdentifier: "com.animemindset.arctracker")
+                  app.launch()
+                  XCTAssertTrue(app.staticTexts["Upgrade data and proof verified"].waitForExistence(timeout: 50))
+                  let progress = app.buttons["Progress"]
+                  XCTAssertTrue(progress.waitForExistence(timeout: 20))
+                  XCTAssertFalse(app.staticTexts["Pick your coach"].exists)
+                  let setup = app.buttons["Setup"]
+                  XCTAssertTrue(setup.isHittable)
+                  setup.tap()
+                  let field = app.textFields["Your name"]
+                  XCTAssertTrue(field.waitForExistence(timeout: 15))
+                  XCTAssertEqual(field.value as? String, "Alex Upgrade")
+                  let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); shot.name = "01-upgrade-setup"; shot.lifetime = .keepAlways; add(shot)
+              }
+          }
+          SWIFT
+
+          cat > /tmp/inject.rb <<'RUBY'
+          require 'xcodeproj'
+          proj = Xcodeproj::Project.open('ios/App/App.xcodeproj')
+          app = proj.targets.find { |t| t.name == 'App' } or abort 'App target not found'
+          abort 'AppUITests already exists' if proj.targets.any? { |t| t.name == 'AppUITests' }
+          uitest = proj.new_target(:ui_test_bundle, 'AppUITests', :ios, '15.0', nil, :swift)
+          grp = proj.main_group.new_group('AppUITests', 'AppUITests')
+          ref = grp.new_file('AppUITests.swift')
+          uitest.source_build_phase.add_file_reference(ref)
+          uitest.add_dependency(app)
+          uitest.build_configurations.each do |c|
+            c.build_settings['PRODUCT_BUNDLE_IDENTIFIER'] = 'com.animemindset.arctracker.uitests'
+            c.build_settings['PRODUCT_NAME'] = '$(TARGET_NAME)'
+            c.build_settings['TEST_TARGET_NAME'] = 'App'
+            c.build_settings['SWIFT_VERSION'] = '5.0'
+            c.build_settings['GENERATE_INFOPLIST_FILE'] = 'YES'
+            c.build_settings['CODE_SIGNING_ALLOWED'] = 'NO'
+            c.build_settings['CODE_SIGNING_REQUIRED'] = 'NO'
+            c.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+            c.build_settings['TARGETED_DEVICE_FAMILY'] = '1,2'
+          end
+          proj.save
+          puts "APP_UUID=#{app.uuid}"
+          puts "UITEST_UUID=#{uitest.uuid}"
+          RUBY
+
+          RUBY_BIN=$(head -1 "$(command -v pod)" | sed 's/^#!//')
+          "$RUBY_BIN" /tmp/inject.rb | tee /tmp/uuids.txt
+          APP_UUID=$(grep '^APP_UUID=' /tmp/uuids.txt | cut -d= -f2)
+          UITEST_UUID=$(grep '^UITEST_UUID=' /tmp/uuids.txt | cut -d= -f2)
+          [ -n "$APP_UUID" ] && [ -n "$UITEST_UUID" ] || { echo 'uuid capture failed'; exit 1; }
+
+          cat > /tmp/scheme.tpl <<'SCHEME'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <Scheme
+             LastUpgradeVersion = "2600"
+             version = "1.7">
+             <BuildAction
+                parallelizeBuildables = "YES"
+                buildImplicitDependencies = "YES"
+                buildArchitectures = "Automatic">
+                <BuildActionEntries>
+                   <BuildActionEntry
+                      buildForTesting = "YES"
+                      buildForRunning = "YES"
+                      buildForProfiling = "YES"
+                      buildForArchiving = "YES"
+                      buildForAnalyzing = "YES">
+                      <BuildableReference
+                         BuildableIdentifier = "primary"
+                         BlueprintIdentifier = "__APP_UUID__"
+                         BuildableName = "App.app"
+                         BlueprintName = "App"
+                         ReferencedContainer = "container:App.xcodeproj">
+                      </BuildableReference>
+                   </BuildActionEntry>
+                </BuildActionEntries>
+             </BuildAction>
+             <TestAction
+                buildConfiguration = "Debug"
+                selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+                selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+                shouldUseLaunchSchemeArgsEnv = "YES">
+                <Testables>
+                   <TestableReference
+                      skipped = "NO"
+                      parallelizable = "NO">
+                      <BuildableReference
+                         BuildableIdentifier = "primary"
+                         BlueprintIdentifier = "__UITEST_UUID__"
+                         BuildableName = "AppUITests.xctest"
+                         BlueprintName = "AppUITests"
+                         ReferencedContainer = "container:App.xcodeproj">
+                      </BuildableReference>
+                   </TestableReference>
+                </Testables>
+             </TestAction>
+             <LaunchAction
+                buildConfiguration = "Debug"
+                selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+                selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+                launchStyle = "0"
+                useCustomWorkingDirectory = "NO"
+                ignoresPersistentStateOnLaunch = "NO"
+                debugDocumentVersioning = "YES"
+                debugServiceExtension = "internal"
+                allowLocationSimulation = "YES">
+                <BuildableProductRunnable
+                   runnableDebuggingMode = "0">
+                   <BuildableReference
+                      BuildableIdentifier = "primary"
+                      BlueprintIdentifier = "__APP_UUID__"
+                      BuildableName = "App.app"
+                      BlueprintName = "App"
+                      ReferencedContainer = "container:App.xcodeproj">
+                   </BuildableReference>
+                </BuildableProductRunnable>
+             </LaunchAction>
+             <ProfileAction
+                buildConfiguration = "Release"
+                shouldUseLaunchSchemeArgsEnv = "YES"
+                savedToolIdentifier = ""
+                useCustomWorkingDirectory = "NO"
+                debugDocumentVersioning = "YES">
+                <BuildableProductRunnable
+                   runnableDebuggingMode = "0">
+                   <BuildableReference
+                      BuildableIdentifier = "primary"
+                      BlueprintIdentifier = "__APP_UUID__"
+                      BuildableName = "App.app"
+                      BlueprintName = "App"
+                      ReferencedContainer = "container:App.xcodeproj">
+                   </BuildableReference>
+                </BuildableProductRunnable>
+             </ProfileAction>
+             <AnalyzeAction
+                buildConfiguration = "Debug">
+             </AnalyzeAction>
+             <ArchiveAction
+                buildConfiguration = "Release"
+                revealArchiveInOrganizer = "YES">
+             </ArchiveAction>
+          </Scheme>
+          SCHEME
+
+          mkdir -p "$PROJECT_DIR/xcshareddata/xcschemes"
+          sed -e "s/__APP_UUID__/$APP_UUID/g" -e "s/__UITEST_UUID__/$UITEST_UUID/g" \
+            /tmp/scheme.tpl > "$PROJECT_DIR/xcshareddata/xcschemes/App.xcscheme"
+          echo 'shared scheme written:'
+          grep -c 'BuildableReference' "$PROJECT_DIR/xcshareddata/xcschemes/App.xcscheme"
+
+          set -o pipefail
+          xcodebuild test -project "$PROJECT_DIR" -scheme App -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath /tmp/ArcUpdate -resultBundlePath /tmp/arc-upgrade.xcresult CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=20010 -parallel-testing-enabled NO 2>&1 | tee upgrade.log
+      - name: Export simulator evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          if [ -d /tmp/arc-upgrade.xcresult ]; then xcrun xcresulttool export attachments --path /tmp/arc-upgrade.xcresult --output-path evidence; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arc-upgrade-simulator-evidence
+          path: |
+            evidence/
+            upgrade.log
+          retention-days: 7
