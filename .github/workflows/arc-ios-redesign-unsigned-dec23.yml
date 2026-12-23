@@ -16,17 +16,18 @@ env:
   ARC_WORKFLOW: .github/workflows/arc-ios-redesign-unsigned-dec23.yml
 jobs:
   check:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 35
     steps:
     - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       with:
         persist-credentials: false
-        fetch-depth: 2
+        fetch-depth: 3
     - name: Verify and materialize exact fixture-free candidate
       run: |
         set -euo pipefail
-        test "$(git rev-parse HEAD^)" = "$ARC_BASE"
+        test "$(git rev-parse HEAD^)" = 57a5e27add1a1b18becffb9743f6098fec2ccf6f
+        test "$(git rev-parse HEAD^^)" = "$ARC_BASE"
         test "$(git diff --name-only "$ARC_BASE" HEAD)" = "$ARC_WORKFLOW"
         printf '%s' "$ARC_SOURCE_PATCH" | base64 --decode > "$RUNNER_TEMP/arc-source.patch"
         unset ARC_SOURCE_PATCH
