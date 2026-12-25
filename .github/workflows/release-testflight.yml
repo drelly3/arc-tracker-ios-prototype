@@ -1,11 +1,16 @@
 name: iOS TestFlight upload (release)
 
-# Manual trigger only. On this candidate branch it runs only on release-ios-unified-candidate (private TestFlight test build, build number 200N), inside the "appstore"
+# Manual trigger only on release-ios-unified-candidate, for one owner-only build inside the "appstore"
 # environment, which needs the owner's approval click before any secret is released.
 # Uploads a signed build to App Store Connect / TestFlight. It does NOT submit for review
 # and does NOT publish anything.
 on:
   workflow_dispatch:
+    inputs:
+      build_number:
+        description: Verified unused TestFlight build number
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -16,73 +21,64 @@ concurrency:
 
 jobs:
   upload:
-    if: github.ref == 'refs/heads/release-ios-unified-candidate'
+    if: github.repository == 'drelly3/arc-tracker-ios-prototype' && github.ref == 'refs/heads/release-ios-unified-candidate' && github.event_name == 'workflow_dispatch' && github.run_attempt == '1'
     runs-on: macos-26
     environment: appstore
-    timeout-minutes: 45
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Read the reviewed payload from the private repo
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          repository: drelly3/arc-tracker-ios-simulator-review
+          ref: 6441946cc49d949210ecee0d57e2c9ecb778b8b2
+          token: ${{ secrets.ARC_TESTFLIGHT_SOURCE_READ }}
           persist-credentials: false
+          sparse-checkout: review-inputs-setup-retest.zip
+          sparse-checkout-cone-mode: false
+          path: review-source
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Apply verified Support and Privacy links for the internal test build
+      - name: Verify and reconstruct the exact tested source
+        working-directory: .
+        env:
+          REQUESTED_BUILD: ${{ inputs.build_number }}
         run: |
           set -euo pipefail
-          git apply <<'ARC_LINKS_PATCH'
-          diff --git a/www/arc-tracker.css b/www/arc-tracker.css
-          index 30151aa..9d91da0 100644
-          --- a/www/arc-tracker.css
-          +++ b/www/arc-tracker.css
-          @@ -915,3 +915,7 @@ html.arc-intro-lock,html.arc-intro-lock body{overflow:hidden;}
-           .arc-root #r_time{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;}
-           /* Keep scrolled content from drawing under the iOS status bar (clock, battery) */
-           .arc-root::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:200;pointer-events:none;}
-          +
-          +/* Put the iPhone help links in Setup without hiding them in a disclosure. */
-          +.arc-root .setup-help { display:flex; flex-wrap:wrap; gap:0 20px; margin:4px 0 18px; }
-          +.arc-root .setup-help a { display:inline-flex; align-items:center; min-height:44px; }
-          diff --git a/www/arc-tracker.js b/www/arc-tracker.js
-          index b402f0e..8997eb5 100644
-          --- a/www/arc-tracker.js
-          +++ b/www/arc-tracker.js
-          @@ -2449,6 +2449,12 @@ document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState=
-           function renderSetup(){
-             const el=document.getElementById('tab-setup');
-             let html = '<h2 class="section-title">Setup</h2>';
-          +  if(isLocalOnly()){
-          +    html += '<nav class="setup-help" aria-label="Support and privacy">'+
-          +      '<a class="linkbtn" href="https://animemindset.com/support.html" target="_blank" rel="noopener noreferrer">Support</a>'+
-          +      '<a class="linkbtn" href="https://animemindset.com/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a>'+
-          +      '</nav>';
-          +  }
-           
-             html += '<div class="card"><label for="p_name">Your name</label><input type="text" id="p_name" value="'+escapeHtml(profile.name||'')+'" placeholder="Who\u2019s running this arc?"></div>';
-           
-          @@ -2484,6 +2490,7 @@ function renderSetup(){
-             html += '<p class="card-note" id="saveHint" style="margin-top:10px;">Your changes save automatically.</p>';
-             html += '<button class="btn" id="saveHabitsBtn" hidden aria-hidden="true" tabindex="-1">Save character & habits</button>';
-           
-          +
-             // everything past the habits folds away, so a new member sees a short page
-             const group = (key, icon, title, hint)=>'<details class="set-group" data-group="'+key+'"'+(setupOpen.has(key)?' open':'')+'><summary><span class="sg-icon">'+icon+'</span><span class="sg-title">'+title+'<small>'+hint+'</small></span></summary><div class="sg-body">';
-             html += group('reminders','🔔','Reminders','Daily nudge, your own reminders, calendar');
-          ARC_LINKS_PATCH
+          [[ "$REQUESTED_BUILD" =~ ^[1-9][0-9]{0,8}$ ]]
+          test "$(git -C review-source rev-parse HEAD)" = 6441946cc49d949210ecee0d57e2c9ecb778b8b2
+          payload=review-source/review-inputs-setup-retest.zip
+          echo '4278a2879905bb6b91293ee285e997a1e83be6bb151b602e3e19f21a0e6833c6  review-source/review-inputs-setup-retest.zip' | shasum -a 256 --check --status
+          mkdir -p candidate "$RUNNER_TEMP/arc-payload"
+          unzip -q "$payload" baseline-source.zip review.patch keyboard.patch candidate-source.sha256 -d "$RUNNER_TEMP/arc-payload"
+          unzip -q "$RUNNER_TEMP/arc-payload/baseline-source.zip" -d candidate
+          (
+            cd candidate
+            git apply "$RUNNER_TEMP/arc-payload/review.patch"
+            git apply "$RUNNER_TEMP/arc-payload/keyboard.patch"
+            shasum -a 256 -c "$RUNNER_TEMP/arc-payload/candidate-source.sha256" --status
+          ) > "$RUNNER_TEMP/arc-private-source.log" 2>&1
+          printf 'ARC_SIGNED_BUILD=%s\n' "$REQUESTED_BUILD" >> "$GITHUB_ENV"
+          echo 'Verified exact private simulator-tested source.'
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --no-audit --no-fund > "$RUNNER_TEMP/arc-private-dependencies.log" 2>&1
 
       - name: Add the iOS platform and sync web assets
         run: |
-          npx cap add ios
-          npx cap sync ios
+          set -euo pipefail
+          exec > "$RUNNER_TEMP/arc-private-capacitor.log" 2>&1
+          npx --no-install cap add ios
+          npx --no-install cap sync ios
 
       - name: Add the on-device insight plugin
-        run: bash native/inject-arc-insight.sh
+        run: bash native/inject-arc-insight.sh > "$RUNNER_TEMP/arc-private-insight.log" 2>&1
 
       - name: Configure app (icon, iPhone-only, encryption flag, permission text)
         run: |
@@ -96,6 +92,18 @@ jobs:
           $PB -c "Add :NSCameraUsageDescription string Arc Tracker uses your camera only when you choose to take a photo or video as proof of a habit." "$PL"
           $PB -c "Add :NSMicrophoneUsageDescription string Arc Tracker uses the microphone only if you record a video as proof of a habit." "$PL"
           $PB -c "Delete :UISupportedInterfaceOrientations~ipad" "$PL" || true
+
+      - name: Verify staged packaged web assets
+        run: |
+          set -euo pipefail
+          python3 - <<'ARCPACK'
+          from pathlib import Path
+          source=Path('www'); bundle=Path('ios/App/App/public')
+          staged=list(p for p in source.rglob('*') if p.is_file())
+          assert len(staged)==31
+          for p in staged:
+              assert p.read_bytes()==(bundle/p.relative_to(source)).read_bytes(), p
+          ARCPACK
 
       - name: Install signing certificate and profile
         env:
@@ -125,6 +133,7 @@ jobs:
       - name: Archive (signed, App Store distribution)
         run: |
           set -euo pipefail
+          exec > "$RUNNER_TEMP/arc-private-archive.log" 2>&1
           xcodebuild archive \
             -project ios/App/App.xcodeproj \
             -scheme App \
@@ -136,7 +145,7 @@ jobs:
             CODE_SIGN_IDENTITY="Apple Distribution" \
             PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" \
             PRODUCT_BUNDLE_IDENTIFIER=com.animemindset.arctracker \
-            CURRENT_PROJECT_VERSION="200${{ github.run_number }}" \
+            CURRENT_PROJECT_VERSION="$ARC_SIGNED_BUILD" \
             TARGETED_DEVICE_FAMILY=1 \
             MARKETING_VERSION=1.0
 
@@ -166,7 +175,32 @@ jobs:
           xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/App.xcarchive" \
             -exportPath "$RUNNER_TEMP/export" \
-            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist"
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" > "$RUNNER_TEMP/arc-private-export.log" 2>&1
+
+      - name: Verify the signed IPA before upload
+        run: |
+          set -euo pipefail
+          VERIFY_DIR="$RUNNER_TEMP/arc-signed-check"
+          mkdir -p "$VERIFY_DIR"
+          ditto -x -k "$RUNNER_TEMP/export/App.ipa" "$VERIFY_DIR"
+          APP="$VERIFY_DIR/Payload/App.app"
+          plist="$APP/Info.plist"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist")" = com.animemindset.arctracker
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$plist")" = "$ARC_SIGNED_BUILD"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist")" = 1.0
+          test "$(/usr/libexec/PlistBuddy -c 'Print :UIDeviceFamily:0' "$plist")" = 1
+          ! /usr/libexec/PlistBuddy -c 'Print :UIDeviceFamily:1' "$plist" > "$RUNNER_TEMP/arc-signed-family.log" 2>&1
+          test "$(/usr/libexec/PlistBuddy -c 'Print :testFlightInternalTestingOnly' "$RUNNER_TEMP/ExportOptions.plist")" = true
+          ORIGIN="$PWD/www" BUNDLE="$APP/public" python3 - <<'ARCVERIFY'
+          import os
+          from pathlib import Path
+          source=Path(os.environ['ORIGIN']); bundle=Path(os.environ['BUNDLE'])
+          expected=sorted(p for p in source.rglob('*') if p.is_file())
+          assert len(expected)==31
+          for i,p in enumerate(expected):
+              assert p.read_bytes()==(bundle/p.relative_to(source)).read_bytes(), i
+          ARCVERIFY
+          echo 'Verified package version, iPhone family, internal export flag, and all 31 web assets.' 
 
       - name: Upload to TestFlight (no review submission)
         env:
@@ -180,10 +214,13 @@ jobs:
           chmod 600 "$HOME/.private_keys/AuthKey_${ASC_KEY_ID}.p8"
           xcrun altool --upload-app --type ios \
             --file "$RUNNER_TEMP/export/App.ipa" \
-            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" > "$RUNNER_TEMP/arc-private-upload.log" 2>&1
+          echo 'Apple accepted the upload for processing; tester access is verified separately in App Store Connect.' 
 
-      - name: Remove key material
+      - name: Remove temporary source, build and key material
         if: always()
+        working-directory: .
         run: |
           rm -rf "$HOME/.private_keys" "$HOME/Library/MobileDevice/Provisioning Profiles"
           security delete-keychain "$RUNNER_TEMP/build.keychain-db" || true
+          rm -rf review-source candidate "$RUNNER_TEMP/arc-payload" "$RUNNER_TEMP/App.xcarchive" "$RUNNER_TEMP/arc-signed-check" "$RUNNER_TEMP/export" "$RUNNER_TEMP"/arc-private-*.log
