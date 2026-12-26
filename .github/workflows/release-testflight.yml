@@ -1,6 +1,6 @@
 name: iOS TestFlight upload (release)
 
-# Manual trigger only on release-ios-unified-candidate, for one owner-only build inside the "appstore"
+# Manual trigger only on release-ios-unified-candidate, for one review-eligible build inside the "appstore"
 # environment, which needs the owner's approval click before any secret is released.
 # Uploads a signed build to App Store Connect / TestFlight. It does NOT submit for review
 # and does NOT publish anything.
@@ -34,10 +34,10 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: drelly3/arc-tracker-ios-simulator-review
-          ref: 6441946cc49d949210ecee0d57e2c9ecb778b8b2
+          ref: 7ded70af3890296b58b39e45bff931c4c34a84b2
           token: ${{ secrets.ARC_TESTFLIGHT_SOURCE_READ }}
           persist-credentials: false
-          sparse-checkout: review-inputs-setup-retest.zip
+          sparse-checkout: review-inputs-release.zip
           sparse-checkout-cone-mode: false
           path: review-source
 
@@ -48,20 +48,21 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$REQUESTED_BUILD" =~ ^[1-9][0-9]{0,8}$ ]]
-          test "$(git -C review-source rev-parse HEAD)" = 6441946cc49d949210ecee0d57e2c9ecb778b8b2
-          payload=review-source/review-inputs-setup-retest.zip
-          echo '4278a2879905bb6b91293ee285e997a1e83be6bb151b602e3e19f21a0e6833c6  review-source/review-inputs-setup-retest.zip' | shasum -a 256 --check --status
+          test "$(git -C review-source rev-parse HEAD)" = 7ded70af3890296b58b39e45bff931c4c34a84b2
+          payload=review-source/review-inputs-release.zip
+          echo '47906579af5790e3ac3f4584f82c93d147c5f43d0cecf35682c722fdaeeb2126  review-source/review-inputs-release.zip' | shasum -a 256 --check --status
           mkdir -p candidate "$RUNNER_TEMP/arc-payload"
-          unzip -q "$payload" baseline-source.zip review.patch keyboard.patch candidate-source.sha256 -d "$RUNNER_TEMP/arc-payload"
+          unzip -q "$payload" baseline-source.zip review.patch keyboard.patch release.patch candidate-source.sha256 -d "$RUNNER_TEMP/arc-payload"
           unzip -q "$RUNNER_TEMP/arc-payload/baseline-source.zip" -d candidate
           (
             cd candidate
             git apply "$RUNNER_TEMP/arc-payload/review.patch"
             git apply "$RUNNER_TEMP/arc-payload/keyboard.patch"
+            git apply "$RUNNER_TEMP/arc-payload/release.patch"
             shasum -a 256 -c "$RUNNER_TEMP/arc-payload/candidate-source.sha256" --status
           ) > "$RUNNER_TEMP/arc-private-source.log" 2>&1
           printf 'ARC_SIGNED_BUILD=%s\n' "$REQUESTED_BUILD" >> "$GITHUB_ENV"
-          echo 'Verified exact private simulator-tested source.'
+          echo 'Verified exact reviewed private source.'
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -164,14 +165,8 @@ jobs:
               <key>com.animemindset.arctracker</key><string>${PROFILE_NAME}</string>
             </dict>
             <key>uploadSymbols</key><true/>
-            <key>testFlightInternalTestingOnly</key><true/>
           </dict></plist>
           PLIST
-          XCODE_HELP=$(xcodebuild -help 2>&1 || true)
-          if ! grep -q 'testFlightInternalTestingOnly' <<< "$XCODE_HELP"; then
-            echo 'This Xcode does not support TestFlight Internal Only export.'
-            exit 1
-          fi
           xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/App.xcarchive" \
             -exportPath "$RUNNER_TEMP/export" \
@@ -190,7 +185,7 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist")" = 1.0
           test "$(/usr/libexec/PlistBuddy -c 'Print :UIDeviceFamily:0' "$plist")" = 1
           ! /usr/libexec/PlistBuddy -c 'Print :UIDeviceFamily:1' "$plist" > "$RUNNER_TEMP/arc-signed-family.log" 2>&1
-          test "$(/usr/libexec/PlistBuddy -c 'Print :testFlightInternalTestingOnly' "$RUNNER_TEMP/ExportOptions.plist")" = true
+          ! grep -q testFlightInternalTestingOnly "$RUNNER_TEMP/ExportOptions.plist"
           ORIGIN="$PWD/www" BUNDLE="$APP/public" python3 - <<'ARCVERIFY'
           import os
           from pathlib import Path
@@ -200,7 +195,7 @@ jobs:
           for i,p in enumerate(expected):
               assert p.read_bytes()==(bundle/p.relative_to(source)).read_bytes(), i
           ARCVERIFY
-          echo 'Verified package version, iPhone family, internal export flag, and all 31 web assets.' 
+          echo 'Verified package version, iPhone family, review-eligible export (no internal-only flag), and all 31 web assets.' 
 
       - name: Upload to TestFlight (no review submission)
         env:
