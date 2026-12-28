@@ -153,7 +153,8 @@ jobs:
 
       - name: Where compile errors are (positions only, no source)
         if: failure()
-        run: grep -ohE '[A-Za-z0-9_-]+\.swift:[0-9]+:[0-9]+: error' "$RUNNER_TEMP/arc-private-archive.log" | sort -u || true
+        run: |
+          grep -ohE '[A-Za-z0-9_-]+\.swift:[0-9]+:[0-9]+: error' "$RUNNER_TEMP/arc-private-archive.log" | sort -u || true
 
       - name: Export IPA
         run: |
