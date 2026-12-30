@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: drelly3/arc-tracker-ios-simulator-review
-          ref: b7253fe8beea2a44c11220adfd8a5c7f36f6d863
+          ref: 5643e1fd7491b5dc5680f7ddb67d48a042dc796b
           token: ${{ secrets.ARC_TESTFLIGHT_SOURCE_READ }}
           persist-credentials: false
           sparse-checkout: review-inputs-release.zip
@@ -48,9 +48,9 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$REQUESTED_BUILD" =~ ^[1-9][0-9]{0,8}$ ]]
-          test "$(git -C review-source rev-parse HEAD)" = b7253fe8beea2a44c11220adfd8a5c7f36f6d863
+          test "$(git -C review-source rev-parse HEAD)" = 5643e1fd7491b5dc5680f7ddb67d48a042dc796b
           payload=review-source/review-inputs-release.zip
-          echo '503f4c881039aaa25e2423364a81b39ae7a60547023b94faf979150b417a161a  review-source/review-inputs-release.zip' | shasum -a 256 --check --status
+          echo 'ae297b481086833c9692168c31906b370b80927e52785e10f30cdc858828cdcb  review-source/review-inputs-release.zip' | shasum -a 256 --check --status
           mkdir -p candidate "$RUNNER_TEMP/arc-payload"
           unzip -q "$payload" baseline-source.zip review.patch keyboard.patch release.patch update.patch candidate-source.sha256 -d "$RUNNER_TEMP/arc-payload"
           unzip -q "$RUNNER_TEMP/arc-payload/baseline-source.zip" -d candidate
