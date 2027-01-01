@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: drelly3/arc-tracker-ios-simulator-review
-          ref: 1720cb520370c788fc8a1efe35bcde554f42e573
+          ref: 8c98507114a751e3edc1a0445e61f9108875e211
           token: ${{ secrets.ARC_TESTFLIGHT_SOURCE_READ }}
           persist-credentials: false
           sparse-checkout: review-inputs-release.zip
@@ -48,9 +48,9 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$REQUESTED_BUILD" =~ ^[1-9][0-9]{0,8}$ ]]
-          test "$(git -C review-source rev-parse HEAD)" = 1720cb520370c788fc8a1efe35bcde554f42e573
+          test "$(git -C review-source rev-parse HEAD)" = 8c98507114a751e3edc1a0445e61f9108875e211
           payload=review-source/review-inputs-release.zip
-          echo 'fc38dd489a6b48e44fcd3d0c8233554a2911fb010dd0de312c7735e3c6c89bd4  review-source/review-inputs-release.zip' | shasum -a 256 --check --status
+          echo '59f81839b577a0154ee0d4eda4bb930874bdb0f7e8e06b96ddb9994cf0033d1d  review-source/review-inputs-release.zip' | shasum -a 256 --check --status
           mkdir -p candidate "$RUNNER_TEMP/arc-payload"
           unzip -q "$payload" baseline-source.zip review.patch keyboard.patch release.patch update.patch candidate-source.sha256 -d "$RUNNER_TEMP/arc-payload"
           unzip -q "$RUNNER_TEMP/arc-payload/baseline-source.zip" -d candidate
@@ -102,7 +102,7 @@ jobs:
           from pathlib import Path
           source=Path('www'); bundle=Path('ios/App/App/public')
           staged=list(p for p in source.rglob('*') if p.is_file())
-          assert len(staged)==34
+          assert len(staged)==35
           for p in staged:
               assert p.read_bytes()==(bundle/p.relative_to(source)).read_bytes(), p
           ARCPACK
@@ -197,11 +197,11 @@ jobs:
           from pathlib import Path
           source=Path(os.environ['ORIGIN']); bundle=Path(os.environ['BUNDLE'])
           expected=sorted(p for p in source.rglob('*') if p.is_file())
-          assert len(expected)==34
+          assert len(expected)==35
           for i,p in enumerate(expected):
               assert p.read_bytes()==(bundle/p.relative_to(source)).read_bytes(), i
           ARCVERIFY
-          echo 'Verified package version, iPhone family, review-eligible export (no internal-only flag), and all 34 web assets.' 
+          echo 'Verified package version, iPhone family, review-eligible export (no internal-only flag), and all 35 web assets.' 
 
       - name: Upload to TestFlight (no review submission)
         env:
